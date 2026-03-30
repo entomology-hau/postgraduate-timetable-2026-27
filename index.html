@@ -23,10 +23,19 @@ select,input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius
 .view-btn,.nav-btn{border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700}
 .view-btn.active,.nav-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
 .nav-wrap{display:flex;gap:8px;align-items:end;justify-content:flex-end}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.8fr);gap:16px}
+.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.8fr);gap:16px;align-items:start}
+.layout.detail-collapsed{grid-template-columns:minmax(0,1fr)}
 #main{min-width:0}
-#detail{position:sticky;top:18px;padding:18px}
-#detail h2{margin:0 0 8px;font-size:1.15rem} .lead{color:var(--muted);line-height:1.55}
+#detail{position:sticky;top:12px;padding:18px;max-height:calc(100vh - 24px);overflow:auto}
+#detail h2{margin:0 0 8px;font-size:1.15rem}
+.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.detail-controls{display:flex;gap:8px;flex-shrink:0}
+.panel-toggle{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 12px;cursor:pointer;font-weight:700}
+.panel-toggle:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
+.floating-toggle{position:sticky;top:12px;justify-self:end;z-index:20;display:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700;box-shadow:var(--shadow)}
+.layout.detail-collapsed .floating-toggle{display:inline-flex}
+.layout.detail-collapsed #detail{display:none}
+.lead{color:var(--muted);line-height:1.55}
 .legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:700;background:#fff}
 .dot{width:12px;height:12px;border-radius:999px;display:inline-block}
@@ -134,11 +143,19 @@ select,input{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius
     <div class="panel stat"><h3 id="statLast">–</h3><p>Last delivery date</p></div>
   </section>
 
-  <section class="layout">
+  <section class="layout" id="layout">
     <main id="main"></main>
+    <button class="floating-toggle" id="showDetailBtn" type="button">Show module info</button>
     <aside class="panel" id="detail">
-      <h2>Select a module</h2>
-      <p class="lead">Choose a module from the calendar or list to see delivery dates, study level, credits, and placeholder information for module leaders and extra notes.</p>
+      <div class="detail-head">
+        <div>
+          <h2>Select a module</h2>
+          <p class="lead">Choose a module from the calendar or list to see delivery dates, study level, credits, and placeholder information for module leaders and extra notes.</p>
+        </div>
+        <div class="detail-controls">
+          <button class="panel-toggle" id="hideDetailBtn" type="button">Collapse</button>
+        </div>
+      </div>
       <div class="placeholder">Future fields can include module leader, assessment pattern, room or campus, links, reading list, and handbook downloads.</div>
     </aside>
   </section>
@@ -161,12 +178,14 @@ const WEEK_STARTS = (() => {
   return out;
 })();
 
-const state = { course:'', view:'year', monthIndex:0, weekIndex:0, search:'', selectedId:null };
+const state = { course:'', view:'year', monthIndex:0, weekIndex:0, search:'', selectedId:null, detailCollapsed:false };
 
 const courseSelect = document.getElementById('courseSelect');
 const searchInput = document.getElementById('searchInput');
 const main = document.getElementById('main');
+const layout = document.getElementById('layout');
 const detail = document.getElementById('detail');
+const showDetailBtn = document.getElementById('showDetailBtn');
 const navLabel = document.getElementById('navLabel');
 const prevBtn = document.getElementById('prevBtn');
 const nextBtn = document.getElementById('nextBtn');
@@ -195,6 +214,18 @@ function visibleModules() {
   });
 }
 
+function bindDetailToggles() {
+  const hideBtn = document.getElementById('hideDetailBtn');
+  if (hideBtn) hideBtn.onclick = () => {
+    state.detailCollapsed = true;
+    syncDetailVisibility();
+  };
+}
+function syncDetailVisibility() {
+  layout.classList.toggle('detail-collapsed', state.detailCollapsed);
+  showDetailBtn.textContent = state.detailCollapsed ? 'Show module info' : 'Hide module info';
+}
+
 function updateSummary(items) {
   const teachingDays = unique(items.flatMap(m => m.deliveryDates)).length;
   document.getElementById('statModules').textContent = items.length;
@@ -212,9 +243,17 @@ function buildCourses() {
 
 function renderDetail(m) {
   if (!m) {
-    detail.innerHTML = `<h2>Select a module</h2>
-    <p class="lead">Choose a module from the calendar or list to see delivery dates, study level, credits, and placeholder information for module leaders and extra notes.</p>
-    <div class="placeholder">Future fields can include module leader, assessment pattern, room or campus, links, reading list, and handbook downloads.</div>`;
+    detail.innerHTML = `<div class="detail-head">
+      <div>
+        <h2>Select a module</h2>
+        <p class="lead">Choose a module from the calendar or list to see delivery dates, study level, credits, and placeholder information for module leaders and extra notes.</p>
+      </div>
+      <div class="detail-controls">
+        <button class="panel-toggle" id="hideDetailBtn" type="button">Collapse</button>
+      </div>
+    </div>
+    <div class="placeholder">Future fields can include module leader, assessment pattern, room or campus, links, reading list, and handbook downloads.</div>`; 
+    bindDetailToggles();
     return;
   }
   const detailTags = [
@@ -236,6 +275,7 @@ function renderDetail(m) {
     <div class="detail-block"><div class="detail-label">Credits</div><div class="detail-value">${m.credits == null ? 'No credits' : m.credits}</div></div>
     <div class="detail-block"><div class="detail-label">Module leader</div><div class="detail-value">${m.moduleLeader || ' '}</div></div>
     <div class="detail-block"><div class="detail-label">Schedule notes</div><div class="detail-value">${m.details || 'No extra schedule notes in the source sheet.'}</div></div>
+    <div class="placeholder"><strong>Placeholder content for later:</strong><br>Add module overview, assessment pattern, reading list, module leader details, Teams links, campus or room, and downloadable handbooks here.</div>
   `;
 }
 
@@ -376,6 +416,7 @@ function render() {
   if (state.view === 'week') renderWeek(items);
   if (state.view === 'list') renderList(items);
   clampNav();
+  syncDetailVisibility();
 }
 
 document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
@@ -384,6 +425,10 @@ document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('clic
 }));
 courseSelect.addEventListener('change', e => { state.course = e.target.value; state.selectedId = null; render(); });
 searchInput.addEventListener('input', e => { state.search = e.target.value; state.selectedId = null; render(); });
+showDetailBtn.addEventListener('click', () => {
+  state.detailCollapsed = !state.detailCollapsed;
+  syncDetailVisibility();
+});
 prevBtn.addEventListener('click', () => {
   if (state.view === 'month' && state.monthIndex > 0) state.monthIndex--;
   if (state.view === 'week' && state.weekIndex > 0) state.weekIndex--;
@@ -396,6 +441,8 @@ nextBtn.addEventListener('click', () => {
 });
 
 buildCourses();
+bindDetailToggles();
+syncDetailVisibility();
 render();
 </script>
 </body>
