@@ -64,8 +64,9 @@
     : /harper adams/i.test(module.deliveredBy) ? 'hau' : 'other';
   const shortProvider = module => provider(module) === 'fsc' ? 'Field Studies Council'
     : provider(module) === 'hau' ? 'Harper Adams' : module.deliveredBy || 'Provider not specified';
-  const deliveryLabels = { all: 'All delivery types', campus: 'On campus', online: 'Online', field: 'Field Studies Council', unspecified: 'Delivery not specified' };
+  const deliveryLabels = { all: 'All delivery types', campus: 'On campus', online: 'Online', field: 'FSC in person', unspecified: 'Delivery not specified' };
   const isWeekOnly = module => module.schedulePrecision === 'week';
+  const isMilestone = module => module.eventKind === 'milestone';
   const weekOf = module => module.weekStart || module.startDate;
   const datesOf = module => isWeekOnly(module) ? [] : [...module.deliveryDates].sort();
   const sorted = items => [...items].sort((a, b) => a.startDate.localeCompare(b.startDate) || a.title.localeCompare(b.title));
@@ -90,6 +91,11 @@
     return dates.map(value => format(value)).join(' · ');
   };
   const tags = module => `${provider(module) === 'other' ? '' : `<span class="tag ${provider(module)}">${escapeHTML(shortProvider(module))}</span>`}<span class="tag award">${escapeHTML(module.categoryLabel)}</span>`;
+  const eventText = module => module.eventLabel || (isMilestone(module) ? 'Course milestone' : '');
+  const eventMarkup = module => eventText(module)
+    ? `<span class="event-label${isMilestone(module) ? ' milestone-label' : ''}">${escapeHTML(eventText(module))}</span>` : '';
+  const reviewMarkup = module => module.reviewNote
+    ? `<span class="source-review"><strong>Date check:</strong> ${escapeHTML(module.reviewNote)}</span>` : '';
   const scheduleSummary = module => isWeekOnly(module)
     ? `Week commencing ${format(weekOf(module))} — exact days to be confirmed`
     : dateSummary(datesOf(module));
@@ -122,7 +128,7 @@
     }[state.award];
     return sorted(MODULES.filter(module => {
       const searchText = [module.title, module.details, module.deliveredBy, module.deliveryType,
-        module.categoryLabel, module.moduleLeader, module.room, module.displayDate,
+        module.categoryLabel, module.moduleLeader, module.room, module.displayDate, eventText(module), module.reviewNote,
         module.credits == null ? '' : `${module.credits} credits`].join(' ').toLocaleLowerCase('en-GB');
       return module.course === state.course && allowed.includes(module.category)
         && (state.delivery === 'all' || module.deliveryMode === state.delivery)
@@ -148,6 +154,27 @@
     return items;
   }
 
+  function coursePeriods(inCurrentScope = false) {
+    const periods = typeof ACADEMIC_PERIODS === 'undefined' ? [] : ACADEMIC_PERIODS;
+    return periods.filter(period => {
+      if (!period.courses.includes(state.course) || !validDate(period.weekStart)) return false;
+      if (!inCurrentScope) return true;
+      const end = addDays(period.weekStart, 6);
+      if (state.view === 'list' && state.listScope === 'upcoming') return end >= today;
+      if (state.view === 'week') return period.weekStart <= addDays(monday(state.date), 6) && end >= monday(state.date);
+      if (state.view === 'month') return period.weekStart <= monthEnd(state.date.slice(0, 7)) && end >= `${state.date.slice(0, 7)}-01`;
+      return true;
+    }).sort((a, b) => a.weekStart.localeCompare(b.weekStart));
+  }
+
+  function renderStudyPeriods() {
+    const section = $('studyPeriods'), content = $('studyPeriodsContent');
+    if (!section || !content) return;
+    const periods = coursePeriods();
+    section.hidden = !periods.length;
+    content.innerHTML = periods.length ? `<p class="study-period-note">Calendar notes for ${escapeHTML(state.course)}. Other dated course entries, including online milestones, still apply during these weeks.</p><ul class="study-period-list">${periods.map(period => `<li><strong>${escapeHTML(period.label)}</strong><span>Week commencing <time datetime="${period.weekStart}">${escapeHTML(format(period.weekStart))}</time></span></li>`).join('')}</ul>` : '';
+  }
+
   function syncURL(push = false) {
     try {
       const url = new URL(location.href);
@@ -165,11 +192,13 @@
 
   function sessionCard(module) {
     const dates = datesOf(module), weekOnly = isWeekOnly(module), first = weekOnly ? weekOf(module) : dates[0];
-    return `<button type="button" class="session-card ${provider(module)}${weekOnly ? ' week-block' : ''}" data-id="${ids.get(module)}" aria-label="View ${escapeHTML(module.title)} details, ${escapeHTML(scheduleSummary(module))}">
+    return `<button type="button" class="session-card ${provider(module)}${weekOnly ? ' week-block' : ''}" data-id="${ids.get(module)}" aria-label="View ${escapeHTML(module.title)} details, ${escapeHTML(scheduleSummary(module))}${eventText(module) ? `, ${escapeHTML(eventText(module))}` : ''}${module.reviewNote ? ', date needs checking' : ''}">
       <span class="session-date">${weekOnly ? '<span class="week-label">Week of</span>' : ''}<span class="date-day">${date(first).getDate()}</span><span class="date-month">${escapeHTML(format(first, { month: 'short', year: 'numeric' }))}</span><span class="date-count">${weekOnly ? 'Days TBC' : plural(dates.length, 'date')}</span></span>
       <span class="session-info"><span class="session-title">${escapeHTML(module.title)}</span>
+        ${eventMarkup(module)}
         <span class="session-meta date-range">${escapeHTML(scheduleSummary(module))}</span>
         <span class="session-meta">${escapeHTML(module.deliveryType)}${module.session ? ` · ${escapeHTML(module.session)}` : ''}</span>
+        ${reviewMarkup(module)}
         <span class="session-tags">${tags(module)}</span>
       </span><span class="details-link" aria-hidden="true">View details</span>
     </button>`;
@@ -183,10 +212,12 @@
 
   function eventCard(module, iso, compact = false) {
     const providerLabel = provider(module) === 'other' ? '' : `${module.deliveredBy}, `;
-    return `<button type="button" class="${compact ? 'month-event' : 'event-card'} ${provider(module)}" data-id="${ids.get(module)}" aria-label="View ${escapeHTML(module.title)} details, ${escapeHTML(format(iso))}, ${escapeHTML(providerLabel)}${escapeHTML(module.categoryLabel)}">
+    return `<button type="button" class="${compact ? 'month-event' : 'event-card'} ${provider(module)}" data-id="${ids.get(module)}" aria-label="View ${escapeHTML(module.title)} details, ${escapeHTML(format(iso))}, ${escapeHTML(providerLabel)}${escapeHTML(module.categoryLabel)}${eventText(module) ? `, ${escapeHTML(eventText(module))}` : ''}${module.reviewNote ? ', date needs checking' : ''}">
       <span class="event-title">${escapeHTML(module.title)}</span>
+      ${eventMarkup(module)}
       ${provider(module) === 'other' ? '' : `<span class="event-meta">${escapeHTML(shortProvider(module))}</span>`}
       <span class="event-meta">${escapeHTML(module.categoryLabel)}</span>
+      ${reviewMarkup(module)}
     </button>`;
   }
 
@@ -246,8 +277,9 @@
       const dates = datesFor(matches).filter(iso => iso.startsWith(month));
       const blocks = matches.filter(isWeekOnly);
       const count = `${plural(dates.length, 'exact date')}${blocks.length ? ` · ${plural(blocks.length, 'block')} with days TBC` : ''}`;
+      const reviewCount = matches.filter(module => module.reviewNote).length;
       const titles = unique(matches.map(module => module.title));
-      return `<button type="button" class="year-card${month === today.slice(0, 7) ? ' today' : ''}" data-month="${month}" aria-label="Open ${escapeHTML(monthLabel(month))}, ${escapeHTML(count)}"><span class="year-month">${escapeHTML(monthLabel(month))}</span><span class="year-count">${escapeHTML(count)}</span><span class="year-preview">${titles.length ? titles.slice(0, 3).map(title => `<span>${escapeHTML(title)}</span>`).join('') : '<span>No entries listed</span>'}${titles.length > 3 ? `<span>And ${titles.length - 3} more</span>` : ''}</span><span class="details-link">View month</span></button>`;
+      return `<button type="button" class="year-card${month === today.slice(0, 7) ? ' today' : ''}" data-month="${month}" aria-label="Open ${escapeHTML(monthLabel(month))}, ${escapeHTML(count)}${reviewCount ? ', includes a date to check' : ''}"><span class="year-month">${escapeHTML(monthLabel(month))}</span><span class="year-count">${escapeHTML(count)}</span><span class="year-preview">${titles.length ? titles.slice(0, 3).map(title => `<span>${escapeHTML(title)}</span>`).join('') : '<span>No entries listed</span>'}${titles.length > 3 ? `<span>And ${titles.length - 3} more</span>` : ''}</span>${reviewCount ? `<span class="source-review">${reviewCount} ${reviewCount === 1 ? 'entry has' : 'entries have'} a date to check.</span>` : ''}<span class="details-link">View month</span></button>`;
     }).join('')}</div>`;
   }
 
@@ -258,9 +290,13 @@
       return;
     }
     const modules = next.weekOnly ? candidates.filter(candidate => candidate.weekOnly && candidate.date === next.date).map(candidate => candidate.module) : forDate(items, next.date);
-    const label = next.weekOnly ? (next.date <= today ? 'Teaching this week' : 'Next teaching week') : next.date === today ? 'Scheduled today' : 'Next scheduled date';
+    const milestonesOnly = modules.every(isMilestone);
+    const label = next.weekOnly ? (next.date <= today ? 'Teaching this week' : 'Next teaching week')
+      : milestonesOnly ? (next.date === today ? 'Course milestone today' : 'Next course milestone')
+      : next.date === today ? 'Scheduled today' : 'Next scheduled date';
+    const notes = modules.filter(module => eventText(module) || module.reviewNote).map(module => `<div class="next-entry-notes">${modules.length > 1 ? `<strong class="next-entry-title">${escapeHTML(module.title)}</strong>` : ''}${eventMarkup(module)}${reviewMarkup(module)}</div>`).join('');
     el.nextSession.innerHTML = `<div class="next-date">${next.weekOnly ? '<span class="week-label">Week commencing</span>' : ''}<span class="date-day">${date(next.date).getDate()}</span><span class="date-month">${escapeHTML(format(next.date, { month: 'short', year: 'numeric' }))}</span>${next.weekOnly ? '' : `<span class="next-weekday">${escapeHTML(format(next.date, { weekday: 'long' }))}</span>`}</div>
-      <div class="next-copy"><p class="next-label">${label}</p><h3 class="next-title">${escapeHTML(modules.map(module => module.title).join(' · '))}</h3>${next.weekOnly ? '<p class="precision-note">Exact days to be confirmed.</p>' : ''}<p>${escapeHTML(unique(modules.map(module => module.deliveryType)).join(' · '))}</p></div>
+      <div class="next-copy"><p class="next-label">${label}</p><h3 class="next-title">${escapeHTML(modules.map(module => module.title).join(' · '))}</h3>${next.weekOnly ? '<p class="precision-note">Exact days to be confirmed.</p>' : ''}${notes}<p>${escapeHTML(unique(modules.map(module => module.deliveryType)).join(' · '))}</p></div>
       <div class="next-actions">${modules.length === 1 ? `<button type="button" class="button primary" data-id="${ids.get(modules[0])}">Module details</button>` : ''}<button type="button" class="button quiet" data-jump="${next.date}">View this week</button></div>`;
   }
 
@@ -310,6 +346,7 @@
     });
     renderNavigation();
     renderNext(items);
+    renderStudyPeriods();
     el.timetable.innerHTML = ({ list: renderList, week: renderWeek, month: renderMonth, year: renderYear })[state.view](items);
     const dates = unique(visible.flatMap(module => periodDates(module))).length;
     const weekCount = visible.filter(isWeekOnly).length;
@@ -329,8 +366,8 @@
     lastFocus = document.activeElement;
     el.dialogTitle.textContent = module.title;
     const detail = (label, content) => `<div class="detail-item"><dt class="detail-label">${escapeHTML(label)}</dt><dd class="detail-value">${escapeHTML(content)}</dd></div>`;
-    el.dialogContent.innerHTML = `<p class="dialog-meta">${escapeHTML(module.course)}</p><div class="session-tags">${tags(module)}</div>
-      ${isWeekOnly(module) ? `<h3>Teaching week</h3><p class="precision-note">${escapeHTML(scheduleSummary(module))}</p>` : `<h3>Scheduled dates</h3><ul class="date-list">${datesOf(module).map(iso => `<li><time datetime="${iso}">${escapeHTML(format(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</time></li>`).join('')}</ul>`}
+    el.dialogContent.innerHTML = `<p class="dialog-meta">${escapeHTML(module.course)}</p><div class="session-tags">${tags(module)}</div>${eventMarkup(module)}${reviewMarkup(module)}
+      ${isWeekOnly(module) ? `<h3>Teaching week</h3><p class="precision-note">${escapeHTML(scheduleSummary(module))}</p>` : `<h3>${isMilestone(module) ? 'Milestone date' : 'Scheduled dates'}</h3><ul class="date-list">${datesOf(module).map(iso => `<li><time datetime="${iso}">${escapeHTML(format(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))}</time></li>`).join('')}</ul>`}
       ${module.displayDate ? `<p class="source-date-label">Timetable label: ${escapeHTML(module.displayDate)}</p>` : ''}
       <dl class="detail-grid">${detail('Award', module.categoryLabel)}${detail('Delivery', module.deliveryType)}${provider(module) === 'other' ? '' : detail('Provider', module.deliveredBy)}${module.credits == null ? '' : detail('Credits', `${module.credits} credits`)}${module.moduleLeader ? detail('Module leader', module.moduleLeader) : ''}${module.room ? detail('Room', module.room) : ''}</dl>
       ${module.details ? `<section class="schedule-notes"><h3>Schedule notes</h3><p>${escapeHTML(module.details)}</p></section>` : ''}`;
@@ -426,11 +463,14 @@
 
   function preparePrint() {
     const items = displayed(filtered());
+    const periods = coursePeriods(true);
     const filters = [state.award === 'all' ? 'All awards' : state.award === 'msc' ? 'MSc' : state.award === 'pgd' ? 'PgD' : 'PgC',
       deliveryLabels[state.delivery]];
     if (state.search.trim()) filters.push(`Search: ${state.search.trim()}`);
-    el.printArea.innerHTML = `<h1>Applied Ecology postgraduate timetable</h1><h2>${escapeHTML(state.course)}</h2><p>${escapeHTML(el.navLabel.textContent)} · ${escapeHTML(filters.join(' · '))}</p><p>Provisional timetable. Exact attendance days are shown only where supplied; teaching weeks with days to be confirmed are labelled separately.</p>
-      ${items.length ? `<table class="print-table"><thead><tr><th scope="col">Module or event</th><th scope="col">Dates or teaching week${state.view === 'week' || state.view === 'month' ? ' in this view' : ''}</th><th scope="col">Delivery and award</th><th scope="col">Schedule notes</th></tr></thead><tbody>${items.map(module => `<tr><td><strong>${escapeHTML(module.title)}</strong>${module.credits == null ? '' : `<br>${module.credits} credits`}</td><td>${isWeekOnly(module) ? escapeHTML(scheduleSummary(module)) : periodDates(module).map(iso => escapeHTML(format(iso, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))).join('<br>')}${module.displayDate ? `<br>Timetable label: ${escapeHTML(module.displayDate)}` : ''}</td><td>${provider(module) === 'other' ? '' : `${escapeHTML(module.deliveredBy)}<br>`}${escapeHTML(module.deliveryType)}<br>${escapeHTML(module.categoryLabel)}</td><td>${escapeHTML(module.details || '—')}</td></tr>`).join('')}</tbody></table>` : '<p>No matching dates or teaching weeks in this view.</p>'}`;
+    const rows = items.map(module => `<tr><td><strong>${escapeHTML(module.title)}</strong>${eventMarkup(module)}${module.credits == null ? '' : `<br>${module.credits} credits`}</td><td>${isWeekOnly(module) ? escapeHTML(scheduleSummary(module)) : periodDates(module).map(iso => escapeHTML(format(iso, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))).join('<br>')}${module.displayDate ? `<br>Timetable label: ${escapeHTML(module.displayDate)}` : ''}</td><td>${provider(module) === 'other' ? '' : `${escapeHTML(module.deliveredBy)}<br>`}${escapeHTML(module.deliveryType)}<br>${escapeHTML(module.categoryLabel)}</td><td class="print-notes">${reviewMarkup(module)}${escapeHTML(module.details || '—')}</td></tr>`).join('');
+    const periodTable = periods.length ? `<h2>Study and holiday weeks</h2><p>Course calendar notes for this view; module filters do not change these periods. Other dated course entries, including online milestones, still apply.</p><table class="print-periods"><thead><tr><th scope="col">Week commencing</th><th scope="col">Calendar note</th></tr></thead><tbody>${periods.map(period => `<tr><td>${escapeHTML(format(period.weekStart))}</td><td>${escapeHTML(period.label)}</td></tr>`).join('')}</tbody></table>` : '';
+    el.printArea.innerHTML = `<h1>Applied Ecology postgraduate timetable</h1><h2>${escapeHTML(state.course)}</h2><p>${escapeHTML(el.navLabel.textContent)} · ${escapeHTML(filters.join(' · '))}</p><p>Dates and teaching weeks are shown as supplied. Online course opening and closing dates are milestones. Check any date notes before making attendance arrangements.</p>
+      ${items.length ? `<table class="print-table"><thead><tr><th scope="col">Module or event</th><th scope="col">Dates or teaching week${state.view === 'week' || state.view === 'month' ? ' in this view' : ''}</th><th scope="col">Delivery and award</th><th scope="col">Schedule notes</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>No matching dates or teaching weeks in this view.</p>'}${periodTable}`;
   }
   el.printBtn.addEventListener('click', () => { preparePrint(); window.print(); });
   window.addEventListener('beforeprint', preparePrint);

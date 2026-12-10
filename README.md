@@ -1,45 +1,95 @@
 # Applied Ecology postgraduate timetable
 
-Standalone 2026–27 timetable for Entomology, Integrated Pest Management and Biological Recording at Harper Adams University. The visual treatment follows Entohub, while this repository retains its own GitHub Pages address, navigation, data and assets.
+Standalone 2026–27 timetable for Entomology, Integrated Pest Management and Biological Recording at Harper Adams University. The design follows Entohub while this timetable retains its own GitHub Pages address, navigation, data and assets.
 
 ## Files
 
 - `index.html`: semantic page structure, controls and a complete no-JavaScript timetable.
 - `styles.css`: responsive layout, Entohub colours, local Montserrat fonts, light/dark themes and print styles.
-- `app.js`: course, qualification and delivery filters; list, week, month and year views; module details and printing.
-- `data.js`: the 57 entries from the existing provisional draft, with source wording and date precision retained.
-- `assets/`: local fonts, their OFL licence and the Harper Adams logo used by Entohub. Runtime assets do not depend on the portal.
+- `app.js`: course, qualification and delivery filters; list, week, month and year views; details and printing.
+- `data.js`: relevant entries extracted from the supplied course timetable, with source cells and date corrections recorded.
+- `assets/`: local fonts, their OFL licence and the Harper Adams logo used by Entohub.
 
-No build step or backend is required. Serve the root files directly with GitHub Pages or a static HTTP server. The ignored `dist/` and `.openai/` directories are for temporary local preview only.
+No build step or backend is required. Serve the root files with GitHub Pages or a static HTTP server. The ignored `dist/` and `.openai/` directories are temporary local preview files.
 
-## Source and review status
+## Timetable source
 
-This consolidates the earlier timetable draft at commit `a51d43c9c9053d5ce1353a462b7f801c55324567`. That draft cites [Harper Adams' provisional 2026/27 timetable PDF](https://www.harper-adams.ac.uk/documents/postgraduate/260910-Timetable-2026-27942558.pdf). Its 57 entries are retained: 10 Entomology, 19 Integrated Pest Management and 28 Biological Recording.
+Reconciled on **10 December 2026** against the supplied **HH x2 all courses 2026-27.xlsx**, worksheet **2026-27**, using only these columns:
 
-The PDF could not be fetched during this consolidation. The schedule is carried forward from the existing draft and has not been independently revalidated against a current master timetable. Keep the provisional notice until the user's latest timetable has been checked.
+| Column | Course content |
+| --- | --- |
+| J | Entomology |
+| K | Integrated Pest Management |
+| L | Biological Recording: Harper Adams teaching |
+| M | Biological Recording: Field Studies Council courses |
 
-The previous main-branch snapshot contained older dates and blanket credit values. Those values have not been mixed into the newer draft. The original version remains in repository history.
+Column A provides teaching-week commencement dates, including merged date cells. No other course columns are imported. The complete workbook is not included in this repository. Its SHA-256 is recorded in `TIMETABLE_META` so a later update can identify the exact source version.
 
-### Date precision
+The extraction contains **54 records from 53 course cells**: **10 Entomology, 16 IPM and 28 Biological Recording**. GIS cell L51 is represented by separate campus and Teams-support records. All 53 relevant teaching/milestone cells are covered. Independent-study and holiday cells are retained separately in `ACADEMIC_PERIODS`.
 
-- 42 entries supply a date or explicit date range. Their individual dates are represented in `deliveryDates`.
-- 15 entries give a teaching week only. These use `schedulePrecision: "week"`, an empty `deliveryDates` array and week bounds for filtering.
-- A week bound ending on Sunday is not an attendance date.
-- Week-only blocks appear once above the week/month timetable. They are labelled with exact days to be confirmed, and are excluded from explicit-date counts.
-- Five entries do not specify qualification eligibility. They remain visible under every qualification filter, with their missing label stated.
-- Credits are not supplied by the earlier draft and are omitted. Delivery modes and providers are shown only to the extent supplied by that draft.
+Each record includes its source cell, date-anchor cell, original relevant cell text, qualification basis and any date correction. Titles have consistent spacing and punctuation; module names follow the workbook.
 
-The data include the earlier draft's revised module names and teaching blocks, the Wednesday Global Challenges online sessions, the separate Pest Biology blocks, and separate campus/online GIS entries. QGIS launch and webinar entries remain separate. Reconcile any omitted milestones, exact teaching days, eligibility, session times and rooms with the current master.
+### Biological Control and Systematics correction
+
+The course manager specified that Biological Control and Insect Systematics & Diversity have exchanged weeks. The workbook still shows the preceding arrangement, so the following explicit overrides are applied:
+
+| Module | Workbook | Corrected week commencing |
+| --- | --- | --- |
+| Biological Control — Entomology | J32 / A32: 4 January 2027 | **16 November 2026** |
+| Biological Control — IPM | K32 / A32: 4 January 2027 | **16 November 2026**, aligned with the shared module |
+| Insect Systematics & Diversity — Entomology | J24 / A24: 16 November 2026 | **4 January 2027** |
+
+**Outstanding date query:** Plant Protection Products is in workbook K24, week commencing **16 November 2026**, but the preceding website draft places it in the week commencing **4 January 2027**. Its January position is retained provisionally with a visible date-confirmation note. The course manager has been asked whether this associated move formed part of the swap. This is not represented as a confirmed workbook date.
+
+### Other corrections from the preceding draft
+
+| Change | Source evidence |
+| --- | --- |
+| Fundamentals of Entomology: week commencing **5 October 2026** for Entomology and Biological Recording | J14, L14 / merged A14:A16 |
+| Forest & Woodland Management: **IPM**, week commencing **19 October** | K18; L18 is blank |
+| Retain Global Challenges on **11 November, 09:00–12:00 online**, and **3 December** | K22 and K26 |
+| Remove draft Global Challenges entries on 6 October, 21 October and 27 January | Those entries are absent from K14, K18 and K36 |
+| Remove draft Pest Biology on 17–19 March | K45:K46 is blank; the two October blocks remain |
+| Use **Insect Biology** for the week commencing **22 February** | J41 |
+| Crop Management Principles: week commencing **22 February**, not 15 February | K41; K40 is blank |
+| Restore QGIS course closure on **26 March** | M47 |
+| Preserve Biological Recording and Surveying as its own September block, with shared afternoon teaching | L12 text and threaded comment |
+
+### Qualifications
+
+The workbook's symbols **and colours** are interpreted together, then written as text for accessibility:
+
+| Source key | Displayed label |
+| --- | --- |
+| Red `#A20000`, ●; J1/L1 | PgC + PgD + MSc |
+| Blue `#004E9A`, ♦; J2/L2 | PgD + MSc |
+| Green `#005E00`, ■; J3:J4/L3:L4 | MSc only |
+| Grey `#808080`; L5 | Optional module |
+
+J12/K12 Skills in Applied Ecology use the all-awards red even though their text omits ●. Grey unmarked cells—including IPM Forest & Woodland Management, Human Insect Interactions and both Regenerative Approaches blocks—are options. All FSC entries except the red/● Botanical Skills block are grey options. The QGIS milestones and webinars inherit the classification of that module; they are not six separate module choices.
+
+Optional status does not establish which awards may choose a module. Options remain visible under all qualification filters, and the interface asks students to check their course's module choices. No credit values are invented.
+
+### Date precision and calendar context
+
+- **39 records** have explicit dates or weekdays. These include **two online-course milestones**, QGIS opening on 12 February and closing on 26 March.
+- **15 blocks** identify a teaching week only. They have `schedulePrecision: "week"`, empty `deliveryDates` and week bounds used only for filtering.
+- A Sunday week bound is not an attendance date. Week-only blocks appear once, with exact days to be confirmed.
+- QGIS webinars are 19/26 February and 5/12 March, **17:30–18:30**. Opening/closing milestones have no invented session times.
+- March EDA is explicitly Monday–Thursday, **8–11 March**, for all three courses.
+- GIS campus teaching is **19–20 April**; Teams support is **22–23 April, 09:00–12:00**. Wednesday is not included.
+- FSC in-person locations come from M7: Preston Montford unless the cell specifies Rhyd-y-creuau (Ferns, M55).
+- December study/holiday weeks apply to Entomology/IPM only; the corresponding Biological Recording cells are blank. March study weeks apply to all three courses. They sit outside teaching counts and next-session logic, and do not hide the QGIS closure.
 
 ## Behaviour
 
-The default is the selected course's upcoming list. The course choice and light/dark theme are stored locally when browser storage is available. URLs support course, view, date and full-year list scope.
+The default is the selected course's upcoming list. Course choice and light/dark theme are stored locally when storage is available. URLs support course, view, date and full-year list scope.
 
-Qualification filters retain optional modules and entries with unspecified eligibility; the interface explains that rule. Delivery filters distinguish campus, online, Field Studies Council and unspecified delivery.
+Year cards open a month. Narrow screens show readable day entries rather than a compressed month grid, with filters collapsed initially. Details use a keyboard-operable native dialog. Printing includes the current course, filters, period, date precision and relevant notes.
 
-Year cards open a month. Narrow screens show readable day entries instead of a compressed month grid, with filters collapsed initially. Module details use a keyboard-operable native dialog. Printing includes the current course, filters, period, date precision and source notes.
+The calendar includes weekends and the week beginning 31 August 2026. Dates use explicit components, and the current date uses Europe/London. The complete timetable remains readable without JavaScript. Source notices, the interactive data and the static fallback must be updated together when the master changes.
 
-The calendar includes weekends and the week beginning 31 August 2026. Date calculations use explicit components, and the current date is determined in Europe/London. The complete provisional timetable remains readable without JavaScript.
+The site remains a review draft. Confirm the outstanding Plant Protection Products week and use the live university timetable for exact session times, rooms and later changes.
 
 ## Assets and attribution
 

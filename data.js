@@ -1,11 +1,18 @@
-// Preserves the schedule wording and precision from the existing provisional draft.
+// Relevant course data from the supplied workbook; date corrections are recorded per entry.
 const TIMETABLE_META = {
   "academicYear": "2026–27",
-  "sourceURL": "https://www.harper-adams.ac.uk/documents/postgraduate/260910-Timetable-2026-27942558.pdf",
-  "sourceDraft": "https://github.com/entomology-hau/postgraduate-timetable-2026-27/pull/1",
-  "sourceCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-  "reviewStatus": "Provisional; awaiting current master timetable",
-  "note": "All 57 entries from the existing draft are retained. Fifteen week-level entries have no individual attendance dates. Credits are not supplied. Unspecified award eligibility and delivery mode are retained."
+  "sourceWorkbook": "HH x2 all courses 2026-27.xlsx",
+  "sourceSheet": "2026-27",
+  "sourceColumns": {
+    "J": "Entomology",
+    "K": "Integrated Pest Management",
+    "L": "Biological Recording — Harper Adams",
+    "M": "Biological Recording — Field Studies Council"
+  },
+  "sourceSha256": "20a819343a5cc68363df6d50c6ce03b4b0cc25aaf68f9eaa6acf6742a84f753b",
+  "checkedOn": "2026-12-10",
+  "reviewStatus": "Master workbook reconciled; Plant Protection Products week awaiting confirmation",
+  "note": "54 dated entries or teaching blocks from 53 relevant workbook cells. GIS is split by delivery mode. Fifteen blocks identify a week only. Qualification symbols and legend colours are translated into text; optional status does not establish individual award eligibility. Online course opening/closing dates are milestones. Study and holiday weeks are separate context."
 };
 const MODULES = [
   {
@@ -19,7 +26,7 @@ const MODULES = [
       "2026-09-21"
     ],
     "displayDate": "21 September",
-    "details": "September starters only.",
+    "details": "Monday; September starters only.",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -28,15 +35,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 1,
-      "dateText": "21 September",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "September starters only.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J11",
+      "blockDateCell": "A11",
+      "workbookWeekStart": "2026-09-21",
+      "originalText": "● INDUCTION (All)\n(Monday. September starts only)",
+      "qualification": {
+        "basis": "Symbol ● matches the qualification legend",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -57,30 +66,34 @@ const MODULES = [
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
-    "category": "unspecified",
-    "categoryLabel": "Qualification not specified",
+    "category": "msc",
+    "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 2,
-      "dateText": "22–25 September",
-      "tags": [],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J12",
+      "blockDateCell": "A11",
+      "workbookWeekStart": "2026-09-21",
+      "originalText": "Skills in Applied Ecology \n(Tuesday to Friday)",
+      "qualification": {
+        "basis": "Red fill #A20000 matches all-awards legend; symbol absent",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
     "course": "Entomology",
     "title": "Fundamentals of Entomology",
     "schedulePrecision": "week",
-    "weekStart": "2026-10-12",
-    "startDate": "2026-10-12",
-    "endDate": "2026-10-18",
+    "weekStart": "2026-10-05",
+    "startDate": "2026-10-05",
+    "endDate": "2026-10-11",
     "deliveryDates": [],
-    "displayDate": "Week of 12 October",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "displayDate": "Week of 5 October",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -89,15 +102,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 3,
-      "dateText": "Week of 12 October",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J14",
+      "blockDateCell": "A14",
+      "workbookWeekStart": "2026-10-05",
+      "originalText": "● Fundamentals of Entomology",
+      "qualification": {
+        "basis": "Symbol ● matches the qualification legend",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
@@ -121,15 +136,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 4,
-      "dateText": "26–27 October",
-      "tags": [
-        "MSc only"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J19",
+      "blockDateCell": "A19",
+      "workbookWeekStart": "2026-10-26",
+      "originalText": "■ Experimental Design & Analysis\n(Monday & Tuesday )",
+      "qualification": {
+        "basis": "Symbol ■ matches the qualification legend",
+        "legendCells": "J3:J4 / L3:L4"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -141,7 +158,7 @@ const MODULES = [
     "endDate": "2026-11-22",
     "deliveryDates": [],
     "displayDate": "Week of 16 November",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -150,15 +167,18 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 5,
-      "dateText": "Week of 16 November",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J32",
+      "blockDateCell": "A32",
+      "workbookWeekStart": "2027-01-04",
+      "originalText": "♦ Biological Control",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied",
+      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks."
     }
   },
   {
@@ -170,7 +190,7 @@ const MODULES = [
     "endDate": "2027-01-10",
     "deliveryDates": [],
     "displayDate": "Week of 4 January",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -179,15 +199,18 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 6,
-      "dateText": "Week of 4 January",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J24",
+      "blockDateCell": "A24",
+      "workbookWeekStart": "2026-11-16",
+      "originalText": "♦  Insect Systematics & Diversity",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied",
+      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks."
     }
   },
   {
@@ -199,7 +222,7 @@ const MODULES = [
     "endDate": "2027-01-31",
     "deliveryDates": [],
     "displayDate": "Week of 25 January",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -208,27 +231,29 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 7,
-      "dateText": "Week of 25 January",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J36",
+      "blockDateCell": "A36",
+      "workbookWeekStart": "2027-01-25",
+      "originalText": "♦ Human Insect Interactions",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
     "course": "Entomology",
-    "title": "Insect Physiology & Behaviour",
+    "title": "Insect Biology",
     "schedulePrecision": "week",
     "weekStart": "2027-02-22",
     "startDate": "2027-02-22",
     "endDate": "2027-02-28",
     "deliveryDates": [],
     "displayDate": "Week of 22 February",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -237,15 +262,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 8,
-      "dateText": "Week of 22 February",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J41",
+      "blockDateCell": "A41",
+      "workbookWeekStart": "2027-02-22",
+      "originalText": "♦Insect Biology",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
@@ -271,15 +298,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 9,
-      "dateText": "8–11 March",
-      "tags": [
-        "MSc only"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J43",
+      "blockDateCell": "A43",
+      "workbookWeekStart": "2027-03-08",
+      "originalText": "■ Experimental Design & Analysis \n(Monday - Thursday)",
+      "qualification": {
+        "basis": "Symbol ■ matches the qualification legend",
+        "legendCells": "J3:J4 / L3:L4"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -291,7 +320,7 @@ const MODULES = [
     "endDate": "2027-04-18",
     "deliveryDates": [],
     "displayDate": "Week of 12 April",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -300,15 +329,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 10,
-      "dateText": "Week of 12 April",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "J50",
+      "blockDateCell": "A50",
+      "workbookWeekStart": "2027-04-12",
+      "originalText": "♦ Insect Ecology & Conservation",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
@@ -322,7 +353,7 @@ const MODULES = [
       "2026-09-21"
     ],
     "displayDate": "21 September",
-    "details": "September starters only.",
+    "details": "Monday; September starters only.",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -331,15 +362,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 11,
-      "dateText": "21 September",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "September starters only.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K11",
+      "blockDateCell": "A11",
+      "workbookWeekStart": "2026-09-21",
+      "originalText": "● INDUCTION (All)\n(Monday. September starts only)",
+      "qualification": {
+        "basis": "Symbol ● matches the qualification legend",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -360,49 +393,22 @@ const MODULES = [
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
-    "category": "unspecified",
-    "categoryLabel": "Qualification not specified",
+    "category": "msc",
+    "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 12,
-      "dateText": "22–25 September",
-      "tags": [],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
-  },
-  {
-    "course": "Integrated Pest Management",
-    "title": "Global Challenges for Sustainable Futures",
-    "schedulePrecision": "dates",
-    "weekStart": "2026-10-05",
-    "startDate": "2026-10-06",
-    "endDate": "2026-10-06",
-    "deliveryDates": [
-      "2026-10-06"
-    ],
-    "displayDate": "6 October",
-    "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
-    "category": "advanced",
-    "categoryLabel": "PgD + MSc",
-    "credits": null,
-    "session": "",
-    "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 13,
-      "dateText": "6 October",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K12",
+      "blockDateCell": "A11",
+      "workbookWeekStart": "2026-09-21",
+      "originalText": "Skills in Applied Ecology \n(Tuesday to Friday)",
+      "qualification": {
+        "basis": "Red fill #A20000 matches all-awards legend; symbol absent",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -427,47 +433,48 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 14,
-      "dateText": "7–9 October",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K15",
+      "blockDateCell": "A14",
+      "workbookWeekStart": "2026-10-05",
+      "originalText": "● Pest Biology\n(Wednesday to Friday)",
+      "qualification": {
+        "basis": "Symbol ● matches the qualification legend",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
     "course": "Integrated Pest Management",
-    "title": "Global Challenges for Sustainable Futures",
-    "schedulePrecision": "dates",
+    "title": "Forest & Woodland Management",
+    "schedulePrecision": "week",
     "weekStart": "2026-10-19",
-    "startDate": "2026-10-21",
-    "endDate": "2026-10-21",
-    "deliveryDates": [
-      "2026-10-21"
-    ],
-    "displayDate": "21 October",
-    "details": "09:00–12:00",
+    "startDate": "2026-10-19",
+    "endDate": "2026-10-25",
+    "deliveryDates": [],
+    "displayDate": "Week of 19 October",
+    "details": "",
     "deliveredBy": "Provider not specified",
-    "deliveryMode": "online",
-    "deliveryType": "Online",
-    "category": "advanced",
-    "categoryLabel": "PgD + MSc",
+    "deliveryMode": "unspecified",
+    "deliveryType": "Delivery not specified",
+    "category": "module",
+    "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 15,
-      "dateText": "21 October",
-      "tags": [
-        "PgD and MSc",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "09:00–12:00",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K18",
+      "blockDateCell": "A18",
+      "workbookWeekStart": "2026-10-19",
+      "originalText": "Forest & Woodland Management",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
@@ -491,15 +498,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 16,
-      "dateText": "26–27 October",
-      "tags": [
-        "MSc only"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K19",
+      "blockDateCell": "A19",
+      "workbookWeekStart": "2026-10-26",
+      "originalText": "■ Experimental Design & Analysis\n(Monday & Tueday)",
+      "qualification": {
+        "basis": "Symbol ■ matches the qualification legend",
+        "legendCells": "J3:J4 / L3:L4"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -523,15 +532,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 17,
-      "dateText": "28–29 October",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K20",
+      "blockDateCell": "A19",
+      "workbookWeekStart": "2026-10-26",
+      "originalText": "● Pest Biology\n(Wednesday & Thursday)",
+      "qualification": {
+        "basis": "Symbol ● matches the qualification legend",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -545,7 +556,7 @@ const MODULES = [
       "2026-11-11"
     ],
     "displayDate": "11 November",
-    "details": "09:00–12:00",
+    "details": "Online only, Wednesday 09:00–12:00.",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "online",
     "deliveryType": "Online",
@@ -554,17 +565,19 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 18,
-      "dateText": "11 November",
-      "tags": [
-        "PgD and MSc",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "09:00–12:00",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K22",
+      "blockDateCell": "A22",
+      "workbookWeekStart": "2026-11-09",
+      "originalText": "♦ Global Challenges for Sustainable Futures \n(ONLINE ONLY - Wednesday 9am - 12 noon)",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
+    },
+    "eventLabel": "Online teaching · 09:00–12:00"
   },
   {
     "course": "Integrated Pest Management",
@@ -575,7 +588,7 @@ const MODULES = [
     "endDate": "2026-11-22",
     "deliveryDates": [],
     "displayDate": "Week of 16 November",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -584,15 +597,18 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 19,
-      "dateText": "Week of 16 November",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K32",
+      "blockDateCell": "A32",
+      "workbookWeekStart": "2027-01-04",
+      "originalText": "♦  Biological Control",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied",
+      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks. Shared module aligned across Entomology and IPM."
     }
   },
   {
@@ -606,7 +622,7 @@ const MODULES = [
       "2026-12-03"
     ],
     "displayDate": "3 December",
-    "details": "",
+    "details": "Thursday only.",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -615,15 +631,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 20,
-      "dateText": "3 December",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K26",
+      "blockDateCell": "A26",
+      "workbookWeekStart": "2026-11-30",
+      "originalText": "♦ Global Challenges for Sustainable Futures \n(Thursday only)",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -635,7 +653,7 @@ const MODULES = [
     "endDate": "2027-01-10",
     "deliveryDates": [],
     "displayDate": "Week of 4 January",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -644,16 +662,20 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 21,
-      "dateText": "Week of 4 January",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K24",
+      "blockDateCell": "A24",
+      "workbookWeekStart": "2026-11-16",
+      "originalText": "♦ Plant Protection Products",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied",
+      "dateAdjustment": "Awaiting confirmation: workbook K24 says week of 16 November; prior draft places this module in the week of 4 January. Prior draft date retained provisionally to avoid silently assigning the Biological Control week."
+    },
+    "reviewNote": "Provisional week: the Plant Protection Products date still needs confirmation before planning attendance."
   },
   {
     "course": "Integrated Pest Management",
@@ -664,66 +686,38 @@ const MODULES = [
     "endDate": "2027-01-31",
     "deliveryDates": [],
     "displayDate": "Week of 25 January",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
-    "category": "unspecified",
-    "categoryLabel": "Qualification not specified",
+    "category": "module",
+    "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 22,
-      "dateText": "Week of 25 January",
-      "tags": [],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
-  },
-  {
-    "course": "Integrated Pest Management",
-    "title": "Global Challenges for Sustainable Futures",
-    "schedulePrecision": "dates",
-    "weekStart": "2027-01-25",
-    "startDate": "2027-01-27",
-    "endDate": "2027-01-27",
-    "deliveryDates": [
-      "2027-01-27"
-    ],
-    "displayDate": "27 January",
-    "details": "09:00–12:00",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "online",
-    "deliveryType": "Online",
-    "category": "advanced",
-    "categoryLabel": "PgD + MSc",
-    "credits": null,
-    "session": "",
-    "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 23,
-      "dateText": "27 January",
-      "tags": [
-        "PgD and MSc",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "09:00–12:00",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K36",
+      "blockDateCell": "A36",
+      "workbookWeekStart": "2027-01-25",
+      "originalText": "Human Insect Interactions",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
     "course": "Integrated Pest Management",
     "title": "Crop Management Principles (first block)",
     "schedulePrecision": "week",
-    "weekStart": "2027-02-15",
-    "startDate": "2027-02-15",
-    "endDate": "2027-02-21",
+    "weekStart": "2027-02-22",
+    "startDate": "2027-02-22",
+    "endDate": "2027-02-28",
     "deliveryDates": [],
-    "displayDate": "Week of 15 February",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "displayDate": "Week of 22 February",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -732,15 +726,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 24,
-      "dateText": "Week of 15 February",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K41",
+      "blockDateCell": "A41",
+      "workbookWeekStart": "2027-02-22",
+      "originalText": "♦ Crop Management - Principles (1st)",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
@@ -766,48 +762,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 25,
-      "dateText": "8–11 March",
-      "tags": [
-        "MSc only"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
-  },
-  {
-    "course": "Integrated Pest Management",
-    "title": "Pest Biology",
-    "schedulePrecision": "dates",
-    "weekStart": "2027-03-15",
-    "startDate": "2027-03-17",
-    "endDate": "2027-03-19",
-    "deliveryDates": [
-      "2027-03-17",
-      "2027-03-18",
-      "2027-03-19"
-    ],
-    "displayDate": "17–19 March",
-    "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
-    "category": "msc",
-    "categoryLabel": "PgC + PgD + MSc",
-    "credits": null,
-    "session": "",
-    "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 26,
-      "dateText": "17–19 March",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K43",
+      "blockDateCell": "A43",
+      "workbookWeekStart": "2027-03-08",
+      "originalText": "■ Experimental Design & Analysis \n(Monday - Thursday)",
+      "qualification": {
+        "basis": "Symbol ■ matches the qualification legend",
+        "legendCells": "J3:J4 / L3:L4"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -819,7 +784,7 @@ const MODULES = [
     "endDate": "2027-04-18",
     "deliveryDates": [],
     "displayDate": "Week of 12 April",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -828,15 +793,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 27,
-      "dateText": "Week of 12 April",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K50",
+      "blockDateCell": "A50",
+      "workbookWeekStart": "2027-04-12",
+      "originalText": "♦Crop Management - Practices  (2nd)",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
@@ -850,22 +817,26 @@ const MODULES = [
       "2027-05-14"
     ],
     "displayDate": "14 May",
-    "details": "",
+    "details": "Friday only.",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
-    "category": "unspecified",
-    "categoryLabel": "Qualification not specified",
+    "category": "module",
+    "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 28,
-      "dateText": "14 May",
-      "tags": [],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K54",
+      "blockDateCell": "A54",
+      "workbookWeekStart": "2027-05-10",
+      "originalText": "Regenerative Approaches for Contemporary Farming Systems \n(Friday only)",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -882,24 +853,26 @@ const MODULES = [
       "2027-06-04"
     ],
     "displayDate": "1–4 June",
-    "details": "",
+    "details": "Tuesday–Friday.",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
-    "category": "msc",
-    "categoryLabel": "PgC + PgD + MSc",
+    "category": "module",
+    "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 29,
-      "dateText": "1–4 June",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "K57",
+      "blockDateCell": "A57",
+      "workbookWeekStart": "2027-05-31",
+      "originalText": "Regenerative Approaches for Contemporary Farming Systems \n(Tuesday - Friday only)",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -918,22 +891,24 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 30,
-      "dateText": "4–6 September",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M8",
+      "blockDateCell": "A8",
+      "workbookWeekStart": "2026-08-31",
+      "originalText": "Broadleaf Trees - Summer Identification, Ecology and Surveying\n 4th to 6th September",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -952,22 +927,24 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 31,
-      "dateText": "11–13 September",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M9",
+      "blockDateCell": "A9",
+      "workbookWeekStart": "2026-09-07",
+      "originalText": "Terrestrial Mammals - Ecology, Conservation and Surveying\n 11th to 13th September",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -986,22 +963,24 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 32,
-      "dateText": "18–20 September",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M10",
+      "blockDateCell": "A10",
+      "workbookWeekStart": "2026-09-14",
+      "originalText": "Freshwater Invertebrates - Ecology, Conservation and Identification\n 18th to 20th September",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -1015,7 +994,7 @@ const MODULES = [
       "2026-09-21"
     ],
     "displayDate": "21 September",
-    "details": "September starters only.",
+    "details": "Monday; September starters only.",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -1024,15 +1003,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 33,
-      "dateText": "21 September",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "September starters only.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L11",
+      "blockDateCell": "A11",
+      "workbookWeekStart": "2026-09-21",
+      "originalText": "● INDUCTION (All)\n(Monday. September starts only)",
+      "qualification": {
+        "basis": "Symbol ● matches the qualification legend",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -1049,7 +1030,7 @@ const MODULES = [
       "2026-09-25"
     ],
     "displayDate": "22–25 September",
-    "details": "",
+    "details": "Afternoon teaching is shared with Skills in Applied Ecology.",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -1058,15 +1039,18 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 34,
-      "dateText": "22–25 September",
-      "tags": [
-        "All awards"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L12",
+      "blockDateCell": "A11",
+      "workbookWeekStart": "2026-09-21",
+      "originalText": "● Biological Recording and Surveying \n(Tuesday to Friday)",
+      "qualification": {
+        "basis": "Symbol ● matches the qualification legend",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "comment": "shared teaching with Skills in Applied Eco for afternoons only"
     }
   },
   {
@@ -1085,34 +1069,36 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 35,
-      "dateText": "2–4 October",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M13",
+      "blockDateCell": "A13",
+      "workbookWeekStart": "2026-09-28",
+      "originalText": "Fungi - Ecology and Identification\n2nd to 4th October",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
     "course": "Biological Recording",
     "title": "Fundamentals of Entomology",
     "schedulePrecision": "week",
-    "weekStart": "2026-10-12",
-    "startDate": "2026-10-12",
-    "endDate": "2026-10-18",
+    "weekStart": "2026-10-05",
+    "startDate": "2026-10-05",
+    "endDate": "2026-10-11",
     "deliveryDates": [],
-    "displayDate": "Week of 12 October",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "displayDate": "Week of 5 October",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -1121,44 +1107,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 36,
-      "dateText": "Week of 12 October",
-      "tags": [
-        "Option"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
-  },
-  {
-    "course": "Biological Recording",
-    "title": "Forest & Woodland Management",
-    "schedulePrecision": "week",
-    "weekStart": "2026-10-19",
-    "startDate": "2026-10-19",
-    "endDate": "2026-10-25",
-    "deliveryDates": [],
-    "displayDate": "Week of 19 October",
-    "details": "Check exact teaching days in Harper’s live timetable.",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
-    "category": "module",
-    "categoryLabel": "Optional module",
-    "credits": null,
-    "session": "",
-    "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 37,
-      "dateText": "Week of 19 October",
-      "tags": [
-        "Option"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L14",
+      "blockDateCell": "A14",
+      "workbookWeekStart": "2026-10-05",
+      "originalText": "Fundamentals of Entomology",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
@@ -1182,15 +1141,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 38,
-      "dateText": "26–27 October",
-      "tags": [
-        "MSc only"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L19",
+      "blockDateCell": "A19",
+      "workbookWeekStart": "2026-10-26",
+      "originalText": "■ Experimental Design & Analysis\n(Monday & Tuesday )",
+      "qualification": {
+        "basis": "Symbol ■ matches the qualification legend",
+        "legendCells": "J3:J4 / L3:L4"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -1202,22 +1163,26 @@ const MODULES = [
     "endDate": "2027-01-31",
     "deliveryDates": [],
     "displayDate": "Week of 25 January",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
-    "category": "unspecified",
-    "categoryLabel": "Qualification not specified",
+    "category": "module",
+    "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 39,
-      "dateText": "Week of 25 January",
-      "tags": [],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L36",
+      "blockDateCell": "A36",
+      "workbookWeekStart": "2027-01-25",
+      "originalText": "Human Insect Interactions",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
@@ -1236,22 +1201,24 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 40,
-      "dateText": "5–7 February",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M37",
+      "blockDateCell": "A37",
+      "workbookWeekStart": "2027-02-01",
+      "originalText": "Broadleaf and Conifer Trees: Winter identification and Ecology\n5th to 7th February",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -1265,8 +1232,8 @@ const MODULES = [
       "2027-02-12"
     ],
     "displayDate": "12 February",
-    "details": "Online launch",
-    "deliveredBy": "Provider not specified",
+    "details": "Online course opens. Course milestone; no teaching session or time is specified for this date.",
+    "deliveredBy": "Field Studies Council",
     "deliveryMode": "online",
     "deliveryType": "Online",
     "category": "module",
@@ -1274,17 +1241,21 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 41,
-      "dateText": "12 February",
-      "tags": [
-        "Option",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "Online launch",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M38",
+      "blockDateCell": "A38",
+      "workbookWeekStart": "2027-02-08",
+      "originalText": "Discovering Geographical Information Systems using  QGIS \nLaunched ONLINE ONLY - Friday 12th February",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
+    },
+    "eventLabel": "Online course opens",
+    "eventKind": "milestone"
   },
   {
     "course": "Biological Recording",
@@ -1297,8 +1268,8 @@ const MODULES = [
       "2027-02-19"
     ],
     "displayDate": "19 February",
-    "details": "Webinar, 17:30–18:30",
-    "deliveredBy": "Provider not specified",
+    "details": "Webinar · 17:30–18:30.",
+    "deliveredBy": "Field Studies Council",
     "deliveryMode": "online",
     "deliveryType": "Online",
     "category": "module",
@@ -1306,17 +1277,20 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 42,
-      "dateText": "19 February",
-      "tags": [
-        "Option",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "Webinar, 17:30–18:30",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M40",
+      "blockDateCell": "A40",
+      "workbookWeekStart": "2027-02-15",
+      "originalText": "Discovering Geographical Information Systems using  QGIS \nONLINE WEBINAR - Friday 19th February - 5.30PM - 6.30PM ONLY",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
+    },
+    "eventLabel": "Webinar · 17:30–18:30"
   },
   {
     "course": "Biological Recording",
@@ -1329,8 +1303,8 @@ const MODULES = [
       "2027-02-26"
     ],
     "displayDate": "26 February",
-    "details": "Webinar, 17:30–18:30",
-    "deliveredBy": "Provider not specified",
+    "details": "Webinar · 17:30–18:30.",
+    "deliveredBy": "Field Studies Council",
     "deliveryMode": "online",
     "deliveryType": "Online",
     "category": "module",
@@ -1338,17 +1312,20 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 43,
-      "dateText": "26 February",
-      "tags": [
-        "Option",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "Webinar, 17:30–18:30",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M41",
+      "blockDateCell": "A41",
+      "workbookWeekStart": "2027-02-22",
+      "originalText": "Discovering Geographical Information Systems using  QGIS \nONLINE WEBINAR - Friday 26th February - 5.30PM - 6.30PM ONLY",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
+    },
+    "eventLabel": "Webinar · 17:30–18:30"
   },
   {
     "course": "Biological Recording",
@@ -1361,8 +1338,8 @@ const MODULES = [
       "2027-03-05"
     ],
     "displayDate": "5 March",
-    "details": "Webinar, 17:30–18:30",
-    "deliveredBy": "Provider not specified",
+    "details": "Webinar · 17:30–18:30.",
+    "deliveredBy": "Field Studies Council",
     "deliveryMode": "online",
     "deliveryType": "Online",
     "category": "module",
@@ -1370,17 +1347,20 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 44,
-      "dateText": "5 March",
-      "tags": [
-        "Option",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "Webinar, 17:30–18:30",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M42",
+      "blockDateCell": "A42",
+      "workbookWeekStart": "2027-03-01",
+      "originalText": "Discovering Geographical Information Systems using  QGIS \nONLINE WEBINAR - Friday 5th March - 5.30PM - 6.30PM ONLY",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
+    },
+    "eventLabel": "Webinar · 17:30–18:30"
   },
   {
     "course": "Biological Recording",
@@ -1405,15 +1385,17 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 45,
-      "dateText": "8–11 March",
-      "tags": [
-        "MSc only"
-      ],
-      "mode": "unspecified",
-      "notes": "",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L43",
+      "blockDateCell": "A43",
+      "workbookWeekStart": "2027-03-08",
+      "originalText": "■ Experimental Design & Analysis \n(Monday - Thursday)",
+      "qualification": {
+        "basis": "Symbol ■ matches the qualification legend",
+        "legendCells": "J3:J4 / L3:L4"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
     }
   },
   {
@@ -1427,8 +1409,8 @@ const MODULES = [
       "2027-03-12"
     ],
     "displayDate": "12 March",
-    "details": "Webinar, 17:30–18:30",
-    "deliveredBy": "Provider not specified",
+    "details": "Webinar · 17:30–18:30.",
+    "deliveredBy": "Field Studies Council",
     "deliveryMode": "online",
     "deliveryType": "Online",
     "category": "module",
@@ -1436,17 +1418,56 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 46,
-      "dateText": "12 March",
-      "tags": [
-        "Option",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "Webinar, 17:30–18:30",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M43",
+      "blockDateCell": "A43",
+      "workbookWeekStart": "2027-03-08",
+      "originalText": "Discovering Geographical Information Systems using  QGIS \nONLINE WEBINAR - Friday 12th March - 5.30PM - 6.30PM ONLY",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
+    },
+    "eventLabel": "Webinar · 17:30–18:30"
+  },
+  {
+    "course": "Biological Recording",
+    "title": "Discovering Geographical Information Systems using QGIS",
+    "schedulePrecision": "dates",
+    "weekStart": "2027-03-22",
+    "startDate": "2027-03-26",
+    "endDate": "2027-03-26",
+    "deliveryDates": [
+      "2027-03-26"
+    ],
+    "displayDate": "26 March",
+    "details": "Online course closes. Course milestone; no teaching session or time is specified for this date.",
+    "deliveredBy": "Field Studies Council",
+    "deliveryMode": "online",
+    "deliveryType": "Online",
+    "category": "module",
+    "categoryLabel": "Optional module",
+    "credits": null,
+    "session": "",
+    "source": {
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M47",
+      "blockDateCell": "A47",
+      "workbookWeekStart": "2027-03-22",
+      "originalText": "Discovering Geographical Information Systems using  QGIS \nONLINE CLOSED -  Friday 26th March",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
+    },
+    "eventLabel": "Online course closes",
+    "eventKind": "milestone"
   },
   {
     "course": "Biological Recording",
@@ -1464,27 +1485,29 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 47,
-      "dateText": "9–11 April",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M49",
+      "blockDateCell": "A49",
+      "workbookWeekStart": "2027-04-05",
+      "originalText": "Lichens: Ecology and Identification\n9th to 11th April",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
     "course": "Biological Recording",
-    "title": "GIS: Geographical Information Systems",
+    "title": "Geographical Information Systems",
     "schedulePrecision": "dates",
     "weekStart": "2027-04-19",
     "startDate": "2027-04-19",
@@ -1494,7 +1517,7 @@ const MODULES = [
       "2027-04-20"
     ],
     "displayDate": "19–20 April",
-    "details": "Harper Adams · On-campus teaching",
+    "details": "Monday and Tuesday on campus. Separate Teams support is scheduled for Thursday and Friday, 09:00–12:00.",
     "deliveredBy": "Harper Adams University",
     "deliveryMode": "campus",
     "deliveryType": "On campus",
@@ -1503,21 +1526,23 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 48,
-      "dateText": "19–20 April",
-      "tags": [
-        "Option",
-        "On campus"
-      ],
-      "mode": "campus",
-      "notes": "Harper Adams · On-campus teaching",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L51",
+      "blockDateCell": "A51",
+      "workbookWeekStart": "2027-04-19",
+      "originalText": "GIS - Geographical Information Systems\n(Monday & Tuesday on campus)\n(Thursday & Friday 9-12 TEAMS support)",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
+    },
+    "eventLabel": "On-campus teaching"
   },
   {
     "course": "Biological Recording",
-    "title": "GIS: Geographical Information Systems",
+    "title": "Geographical Information Systems",
     "schedulePrecision": "dates",
     "weekStart": "2027-04-19",
     "startDate": "2027-04-22",
@@ -1527,8 +1552,8 @@ const MODULES = [
       "2027-04-23"
     ],
     "displayDate": "22–23 April",
-    "details": "Teams support, 09:00–12:00",
-    "deliveredBy": "Provider not specified",
+    "details": "Thursday and Friday, 09:00–12:00, Teams support. The on-campus teaching is on Monday and Tuesday.",
+    "deliveredBy": "Harper Adams University",
     "deliveryMode": "online",
     "deliveryType": "Online",
     "category": "module",
@@ -1536,21 +1561,23 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 49,
-      "dateText": "22–23 April",
-      "tags": [
-        "Option",
-        "Online"
-      ],
-      "mode": "online",
-      "notes": "Teams support, 09:00–12:00",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
-    }
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L51",
+      "blockDateCell": "A51",
+      "workbookWeekStart": "2027-04-19",
+      "originalText": "GIS - Geographical Information Systems\n(Monday & Tuesday on campus)\n(Thursday & Friday 9-12 TEAMS support)",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell"
+    },
+    "eventLabel": "Teams support · 09:00–12:00"
   },
   {
     "course": "Biological Recording",
-    "title": "Amphibians and Reptiles: Ecology, Conservation & Surveying",
+    "title": "Amphibians and Reptiles: Ecology, Conservation and Surveying",
     "schedulePrecision": "dates",
     "weekStart": "2027-04-19",
     "startDate": "2027-04-23",
@@ -1564,22 +1591,24 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 50,
-      "dateText": "23–25 April",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M51",
+      "blockDateCell": "A51",
+      "workbookWeekStart": "2027-04-19",
+      "originalText": "Amphibians and Reptiles - Ecology, Conservation & Surveying\n 23rd to 25th April",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -1598,22 +1627,24 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 51,
-      "dateText": "7–9 May",
-      "tags": [
-        "All awards",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M53",
+      "blockDateCell": "A53",
+      "workbookWeekStart": "2027-05-03",
+      "originalText": "● Botanical Skills\n7th to 9th May",
+      "qualification": {
+        "basis": "Symbol ● matches the qualification legend",
+        "legendCells": "J1 / L1"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -1625,7 +1656,7 @@ const MODULES = [
     "endDate": "2027-05-16",
     "deliveryDates": [],
     "displayDate": "Week of 10 May",
-    "details": "Check exact teaching days in Harper’s live timetable.",
+    "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
     "deliveryType": "Delivery not specified",
@@ -1634,20 +1665,22 @@ const MODULES = [
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 52,
-      "dateText": "Week of 10 May",
-      "tags": [
-        "PgD and MSc"
-      ],
-      "mode": "unspecified",
-      "notes": "Check exact teaching days in Harper’s live timetable.",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "L54",
+      "blockDateCell": "A54",
+      "workbookWeekStart": "2027-05-10",
+      "originalText": "♦ Environmental Change and Ecological Monitoring",
+      "qualification": {
+        "basis": "Symbol ♦ matches the qualification legend",
+        "legendCells": "J2 / L2"
+      },
+      "dateBasis": "Teaching week only; individual days not supplied"
     }
   },
   {
     "course": "Biological Recording",
-    "title": "Ferns: Ecology & Identification",
+    "title": "Ferns: Ecology and Identification",
     "schedulePrecision": "dates",
     "weekStart": "2027-05-17",
     "startDate": "2027-05-21",
@@ -1661,22 +1694,24 @@ const MODULES = [
     "details": "Rhyd-y-creuau",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 53,
-      "dateText": "21–23 May",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Rhyd-y-creuau",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M55",
+      "blockDateCell": "A55",
+      "workbookWeekStart": "2027-05-17",
+      "originalText": "Ferns - Ecology & Identification \n21st to 23rd May\nat Rhyd-y-creuau",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -1695,27 +1730,29 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 54,
-      "dateText": "28–30 May",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M56",
+      "blockDateCell": "A56",
+      "workbookWeekStart": "2027-05-24",
+      "originalText": "Pollinators:Ecology, Identification and Surveying\n28th to 30th May",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
     "course": "Biological Recording",
-    "title": "Bats: Ecology, Conservation & Surveying",
+    "title": "Bats: Ecology, Conservation and Surveying",
     "schedulePrecision": "dates",
     "weekStart": "2027-05-31",
     "startDate": "2027-06-04",
@@ -1729,22 +1766,24 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 55,
-      "dateText": "4–6 June",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M57",
+      "blockDateCell": "A57",
+      "workbookWeekStart": "2027-05-31",
+      "originalText": "Bats  - Ecology, Conservation & Surveying\n4th to 6th June",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -1763,22 +1802,24 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 56,
-      "dateText": "11–13 June",
-      "tags": [
-        "Option",
-        "Field Studies Council"
-      ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M58",
+      "blockDateCell": "A58",
+      "workbookWeekStart": "2027-06-07",
+      "originalText": "Grasses, Sedges and Rushes: Ecology and Identification\n11th to 13th June",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
     }
   },
   {
@@ -1797,22 +1838,116 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "Field Studies Council delivery",
+    "deliveryType": "FSC in person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
     "session": "",
     "source": {
-      "draftCommit": "a51d43c9c9053d5ce1353a462b7f801c55324567",
-      "draftEntry": 57,
-      "dateText": "25–27 June",
-      "tags": [
-        "Option",
-        "Field Studies Council"
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cell": "M60",
+      "blockDateCell": "A60",
+      "workbookWeekStart": "2027-06-21",
+      "originalText": "Habitat Surveying\n25th to 27th June",
+      "qualification": {
+        "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
+        "legendCells": "L5"
+      },
+      "dateBasis": "Explicit days or dates in source cell",
+      "deliveryHeaderCell": "M7"
+    }
+  }
+];
+const ACADEMIC_PERIODS = [
+  {
+    "courses": [
+      "Entomology",
+      "Integrated Pest Management"
+    ],
+    "weekStart": "2026-12-14",
+    "label": "Independent study",
+    "source": {
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cells": [
+        "J29",
+        "K29"
       ],
-      "mode": "field",
-      "notes": "Preston Montford",
-      "status": "Carried forward from existing provisional draft; awaiting current master timetable"
+      "blockDateCell": "A29"
+    }
+  },
+  {
+    "courses": [
+      "Entomology",
+      "Integrated Pest Management"
+    ],
+    "weekStart": "2026-12-21",
+    "label": "Holiday",
+    "source": {
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cells": [
+        "J30",
+        "K30"
+      ],
+      "blockDateCell": "A30"
+    }
+  },
+  {
+    "courses": [
+      "Entomology",
+      "Integrated Pest Management"
+    ],
+    "weekStart": "2026-12-28",
+    "label": "Independent study",
+    "source": {
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cells": [
+        "J31",
+        "K31"
+      ],
+      "blockDateCell": "A31"
+    }
+  },
+  {
+    "courses": [
+      "Entomology",
+      "Integrated Pest Management",
+      "Biological Recording"
+    ],
+    "weekStart": "2027-03-22",
+    "label": "Independent study",
+    "source": {
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cells": [
+        "J47",
+        "K47",
+        "L47"
+      ],
+      "blockDateCell": "A47"
+    }
+  },
+  {
+    "courses": [
+      "Entomology",
+      "Integrated Pest Management",
+      "Biological Recording"
+    ],
+    "weekStart": "2027-03-29",
+    "label": "Independent study",
+    "source": {
+      "workbook": "HH x2 all courses 2026-27.xlsx",
+      "sheet": "2026-27",
+      "cells": [
+        "J48",
+        "K48",
+        "L48",
+        "M48"
+      ],
+      "blockDateCell": "A48"
     }
   }
 ];

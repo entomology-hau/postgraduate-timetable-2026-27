@@ -28,3 +28,18 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 40px);paddin
 @media(max-width:560px){.filter-disclosure{background:var(--panel);border:1px solid var(--line);border-radius:6px}.filter-disclosure>summary{display:list-item;margin:0 16px 0 32px;padding:12px 0;font-size:.875rem;font-weight:600;color:var(--heading);cursor:pointer;min-height:44px}.filter-disclosure .filter-panel{border:0;border-top:1px solid var(--line);border-radius:0 0 6px 6px}.page-intro .eyebrow{display:none}.course-tabs button{font-size:.875rem}.filter-panel label{font-size:.875rem}.next-session{margin-bottom:14px}.session-date .date-day{font-size:1.4rem;margin-left:0}.session-date .date-month{font-size:.875rem}.next-date .date-day{font-size:1.85rem}.page-intro{padding:20px 0 16px}.next-label{font-size:.75rem}.masthead-eyebrow{font-size:.75rem}.review-note{font-size:.8125rem}}
 
 .week-blocks{margin-bottom:20px;padding:18px;background:var(--soft);border:1px solid var(--line);border-radius:6px}.week-blocks>h4{font-size:.9375rem;margin:0 0 8px}.week-blocks .session-card{margin-top:12px}.week-label{display:block;font-size:.75rem;font-weight:600;color:var(--link);margin:0 0 5px;letter-spacing:.03em}.precision-note{display:block;font-size:.8125rem;color:var(--muted);margin:7px 0;line-height:1.65}.source-date-label{font-size:.875rem;font-weight:600}.week-block{border-left:3px solid var(--accent)}.site-footer nav{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center;justify-content:flex-end}.site-footer a{font-size:.8125rem}@media(max-width:560px){.week-blocks{padding:14px}.week-blocks .session-card{padding:14px}.site-footer nav{justify-content:flex-start}.next-date .week-label{font-size:.6875rem;letter-spacing:0}.next-date .date-day{margin:2px 0}.precision-note{font-size:.8125rem}}
+
+/* Event type and source-date notes remain visible in every timetable view. */
+.event-label{display:block;font-size:.875rem;font-weight:600;line-height:1.55;color:var(--heading);margin:5px 0;overflow-wrap:break-word}
+.milestone-label{color:var(--link)}
+.source-review{display:block;margin:8px 0;padding:9px 11px;border-left:3px solid var(--notice-text);border-radius:3px;background:var(--notice-bg);color:var(--notice-text);font-size:.875rem;font-weight:400;line-height:1.6;white-space:normal;overflow-wrap:break-word}
+.source-review strong{font-weight:700}
+.event-card .source-review,.month-event .source-review{padding:7px 8px}
+.next-entry-notes{margin:8px 0;min-width:0}.next-entry-title{display:block;font-size:.875rem;color:var(--heading);line-height:1.6}.next-entry-notes .event-label{margin:3px 0}
+#dialogContent>.event-label{margin-top:15px}.year-card .source-review{margin-top:0}
+.study-period-note{font-size:.875rem;color:var(--muted);margin:13px 0;line-height:1.7}
+.study-period-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;list-style:none;padding:0;margin:13px 0 5px}
+.study-period-list li{padding:12px 15px;border:1px solid var(--line);border-radius:5px;background:var(--panel);min-width:0;line-height:1.6}
+.study-period-list strong,.study-period-list span{display:block;font-size:.875rem}.study-period-list strong{color:var(--heading);font-weight:600}.study-period-list span{color:var(--muted);margin-top:3px}
+@media(max-width:560px){.study-period-list{grid-template-columns:1fr}.source-review{padding:8px 10px}}
+@media print{#printArea .event-label{display:block;color:#111;font-size:9pt;margin:3pt 0}#printArea .source-review{display:block;color:#111;background:#fff;border:1px solid #777;border-left:3px solid #555;padding:5pt;margin:0 0 5pt;font-size:9pt;line-height:1.5;white-space:normal}#printArea .print-periods{margin-top:7pt}#printArea tr{break-inside:avoid}}
