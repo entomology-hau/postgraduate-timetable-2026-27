@@ -39,7 +39,7 @@ The course manager specified that Biological Control and Insect Systematics & Di
 | Biological Control — IPM | K32 / A32: 4 January 2027 | **16 November 2026**, aligned with the shared module |
 | Insect Systematics & Diversity — Entomology | J24 / A24: 16 November 2026 | **4 January 2027** |
 
-**Plant Protection Products remains in the week commencing 4 January 2027.** On 10 December 2026, the course manager approved publication with no change to its existing draft date. This retained date overrides workbook K24's older week commencing 16 November position. The date-confirmation note has been removed; the exact teaching days remain unspecified, as for other week-only blocks.
+**Plant Protection Products remains in the week commencing 4 January 2027.** On 10 December 2026, the course manager approved publication with no change to its existing draft week. This retained week overrides workbook K24's older week commencing 16 November position. The subsequent confirmation that week blocks run Monday–Friday gives its attendance dates as **4–8 January 2027**.
 
 ### Other corrections from the preceding draft
 
@@ -70,11 +70,12 @@ J12/K12 Skills in Applied Ecology use the all-awards red even though their text 
 
 Optional status does not establish which awards may choose a module. Options remain visible under all qualification filters, and the interface asks students to check their course's module choices. No credit values are invented.
 
-### Date precision and calendar context
+### Confirmed teaching days and calendar context
 
-- **39 records** have explicit dates or weekdays. These include **two online-course milestones**, QGIS opening on 12 February and closing on 26 March.
-- **15 blocks** identify a teaching week only. They have `schedulePrecision: "week"`, empty `deliveryDates` and week bounds used only for filtering.
-- A Sunday week bound is not an attendance date. Week-only blocks appear once, with exact days to be confirmed.
+- **All 54 records now have scheduled dates.** The workbook explicitly dates 39 entries, including **two online-course milestones**, QGIS opening on 12 February and closing on 26 March.
+- On 10 December 2026, the course manager confirmed that week blocks run **Monday–Friday unless specific days are supplied**. All **15 formerly week-only blocks** now contain exactly five Monday–Friday dates, with Friday as the final date.
+- Every explicit exception stays unchanged: the first EDA block is **26–27 October**, the March EDA block is **8–11 March**, and FSC courses retain their specified weekend dates. This confirmation does not add attendance to study/holiday weeks or online-course milestones.
+- Source metadata retains the original week precision and records the course manager's confirmation. No active timetable entries are marked with unconfirmed days.
 - QGIS webinars are 19/26 February and 5/12 March, **17:30–18:30**. Opening/closing milestones have no invented session times.
 - March EDA is explicitly Monday–Thursday, **8–11 March**, for all three courses.
 - GIS campus teaching is **19–20 April**; Teams support is **22–23 April, 09:00–12:00**. Wednesday is not included.
@@ -85,11 +86,13 @@ Optional status does not establish which awards may choose a module. Options rem
 
 The default is the selected course's upcoming list. Course choice and light/dark theme are stored locally when storage is available. URLs support course, view, date and full-year list scope.
 
-Year cards open a month. Narrow screens show readable day entries rather than a compressed month grid, with filters collapsed initially. Details use a keyboard-operable native dialog. Printing includes the current course, filters, period, date precision and relevant notes.
+Year view uses traditional Monday–Sunday month calendars, showing every scheduled date and selectable module entry. Two months appear side by side on larger screens; smaller screens show one month at a time while retaining the calendar grid. Concise module codes on phones have a full-title key beneath each month, and every event has a complete accessible label. Month headings open the larger month view. All course, qualification and delivery filters apply to the calendars and their keys.
+
+The separate month view keeps its readable day-by-day phone layout, with filters collapsed initially. Details use a keyboard-operable native dialog. Printing includes the current course, filters, period and relevant notes.
 
 The calendar includes weekends and the week beginning 31 August 2026. Dates use explicit components, and the current date uses Europe/London. The complete timetable remains readable without JavaScript. Source notices, the interactive data and the static fallback must be updated together when the master changes.
 
-Publication was approved on 10 December 2026. Use the live university timetable and module information for exact teaching days, session times, rooms and later changes.
+Publication was approved on 10 December 2026. Use the live university timetable and module information for session times, rooms and later changes.
 
 ## Assets and attribution
 
