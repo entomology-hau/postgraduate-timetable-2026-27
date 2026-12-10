@@ -64,7 +64,9 @@
     : /harper adams/i.test(module.deliveredBy) ? 'hau' : 'other';
   const shortProvider = module => provider(module) === 'fsc' ? 'Field Studies Council'
     : provider(module) === 'hau' ? 'Harper Adams' : module.deliveredBy || 'Provider not specified';
-  const deliveryLabels = { all: 'All delivery types', campus: 'On campus', online: 'Online', field: 'FSC in person', unspecified: 'Delivery not specified' };
+  const deliveryLabels = { all: 'All delivery types', campus: 'Harper Adams – On campus', 'hau-online': 'Harper Adams – Online', field: 'FSC – In person', 'fsc-online': 'FSC – Online', online: 'All online sessions' };
+  const matchesDelivery = (module, filter) => filter === 'all' || (filter === 'hau-online' ? module.deliveryMode === 'online' && provider(module) === 'hau' : filter === 'fsc-online' ? module.deliveryMode === 'online' && provider(module) === 'fsc' : module.deliveryMode === filter);
+  const deliveryDescription = module => `${shortProvider(module)} · ${module.deliveryType}`;
   const isWeekOnly = module => module.schedulePrecision === 'week';
   const isMilestone = module => module.eventKind === 'milestone';
   const weekOf = module => module.weekStart || module.startDate;
@@ -188,11 +190,11 @@
       pgc: ['msc', 'module', 'unspecified']
     }[state.award];
     return sorted(MODULES.filter(module => {
-      const searchText = [module.title, module.details, module.deliveredBy, module.deliveryType,
+      const searchText = [module.title, module.details, module.deliveredBy, shortProvider(module), provider(module) === 'fsc' ? 'FSC' : provider(module) === 'hau' ? 'HAU' : '', module.deliveryType,
         module.categoryLabel, module.moduleLeader, module.room, module.displayDate, eventText(module), module.reviewNote,
         module.credits == null ? '' : `${module.credits} credits`].join(' ').toLocaleLowerCase('en-GB');
       return module.course === state.course && allowed.includes(module.category)
-        && (state.delivery === 'all' || module.deliveryMode === state.delivery)
+        && matchesDelivery(module, state.delivery)
         && (!query || searchText.includes(query));
     }));
   }
@@ -276,7 +278,7 @@
     return `<button type="button" class="${compact ? 'month-event' : 'event-card'} ${provider(module)}" data-id="${ids.get(module)}" aria-label="View ${escapeHTML(module.title)} details, ${escapeHTML(format(iso))}, ${escapeHTML(providerLabel)}${escapeHTML(module.categoryLabel)}${eventText(module) ? `, ${escapeHTML(eventText(module))}` : ''}${module.reviewNote ? ', date needs checking' : ''}">
       <span class="event-title">${escapeHTML(module.title)}</span>
       ${eventMarkup(module)}
-      ${provider(module) === 'other' ? '' : `<span class="event-meta">${escapeHTML(shortProvider(module))}</span>`}
+      <span class="event-meta">${escapeHTML(deliveryDescription(module))}</span>
       <span class="event-meta">${escapeHTML(module.categoryLabel)}</span>
       ${reviewMarkup(module)}
     </button>`;
@@ -348,7 +350,7 @@
           const modules = forDate(matches, iso), isToday = iso === today;
           const events = modules.map(module => {
             const label = yearLabels.get(yearLabelKey(module));
-            const fullLabel = `${module.title}${eventText(module) ? ` — ${eventText(module)}` : ''}, ${format(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${module.categoryLabel}${module.reviewNote ? ', date needs checking' : ''}`;
+            const fullLabel = `${module.title}${eventText(module) ? ` — ${eventText(module)}` : ''}, ${format(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${deliveryDescription(module)}, ${module.categoryLabel}${module.reviewNote ? ', date needs checking' : ''}`;
             return `<button type="button" class="year-event ${provider(module)}${isMilestone(module) ? ' milestone' : ''}${module.reviewNote ? ' needs-review' : ''}" data-id="${ids.get(module)}" aria-label="View ${escapeHTML(fullLabel)}" title="${escapeHTML(fullLabel)}"><span class="year-event-code" aria-hidden="true">${escapeHTML(label.code)}</span><span class="year-event-name" aria-hidden="true">${escapeHTML(label.name)}</span></button>`;
           }).join('');
           cells.push(`<td class="year-day${isToday ? ' today' : ''}${modules.length ? ' has-events' : ''}"><time class="year-day-number" datetime="${iso}"${isToday ? ' aria-current="date"' : ''}>${date(iso).getDate()}${isToday ? '<span class="sr-only">, today</span>' : ''}</time><div class="year-day-events">${events}</div></td>`);
@@ -358,7 +360,7 @@
       const entries = new Map(matches.map(module => [yearLabelKey(module), module]));
       const key = entries.size ? `<div class="year-key-wrap"><p class="year-key-label" id="year-key-${month}">Month key</p><ul class="year-key" aria-labelledby="year-key-${month}">${[...entries.values()].map(module => {
         const label = yearLabels.get(yearLabelKey(module));
-        return `<li><span class="year-key-code">${escapeHTML(label.code)}</span><span class="year-key-text">${escapeHTML(module.title)}${eventText(module) ? `<span class="year-key-event">${escapeHTML(eventText(module))}</span>` : ''}${reviewMarkup(module)}</span></li>`;
+        return `<li><span class="year-key-code ${provider(module)}">${escapeHTML(label.code)}</span><span class="year-key-text">${escapeHTML(module.title)}<span class="year-key-event">${escapeHTML(deliveryDescription(module))}</span>${eventText(module) ? `<span class="year-key-event">${escapeHTML(eventText(module))}</span>` : ''}${reviewMarkup(module)}</span></li>`;
       }).join('')}</ul></div>` : '<p class="year-empty">No scheduled entries</p>';
       const undated = blocks.length ? `<div class="year-week-notes">${blocks.map(module => `<p><button type="button" class="text-button" data-id="${ids.get(module)}">${escapeHTML(module.title)}</button><span>${escapeHTML(scheduleSummary(module))}</span></p>`).join('')}</div>` : '';
       return `<section class="year-month-card" aria-labelledby="year-caption-${month}"><table class="year-calendar"><caption id="year-caption-${month}"><button type="button" class="year-month-button" data-month="${month}" aria-label="Open ${escapeHTML(monthLabel(month))} in month view">${escapeHTML(monthLabel(month))}<span class="year-open-label" aria-hidden="true">View month</span></button></caption><thead><tr>${weekdays.map(([short, full]) => `<th scope="col" class="year-weekday"><abbr title="${full}">${short}</abbr></th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${key}${undated}</section>`;
@@ -378,7 +380,7 @@
       : next.date === today ? 'Scheduled today' : 'Next scheduled date';
     const notes = modules.filter(module => eventText(module) || module.reviewNote).map(module => `<div class="next-entry-notes">${modules.length > 1 ? `<strong class="next-entry-title">${escapeHTML(module.title)}</strong>` : ''}${eventMarkup(module)}${reviewMarkup(module)}</div>`).join('');
     el.nextSession.innerHTML = `<div class="next-date">${next.weekOnly ? '<span class="week-label">Week commencing</span>' : ''}<span class="date-day">${date(next.date).getDate()}</span><span class="date-month">${escapeHTML(format(next.date, { month: 'short', year: 'numeric' }))}</span>${next.weekOnly ? '' : `<span class="next-weekday">${escapeHTML(format(next.date, { weekday: 'long' }))}</span>`}</div>
-      <div class="next-copy"><p class="next-label">${label}</p><h3 class="next-title">${escapeHTML(modules.map(module => module.title).join(' · '))}</h3>${next.weekOnly ? '<p class="precision-note">Exact days to be confirmed.</p>' : ''}${notes}<p>${escapeHTML(unique(modules.map(module => module.deliveryType)).join(' · '))}</p></div>
+      <div class="next-copy"><p class="next-label">${label}</p><h3 class="next-title">${escapeHTML(modules.map(module => module.title).join(' · '))}</h3>${next.weekOnly ? '<p class="precision-note">Exact days to be confirmed.</p>' : ''}${notes}<p>${escapeHTML(unique(modules.map(deliveryDescription)).join(' / '))}</p></div>
       <div class="next-actions">${modules.length === 1 ? `<button type="button" class="button primary" data-id="${ids.get(modules[0])}">Module details</button>` : ''}<button type="button" class="button quiet" data-jump="${next.date}">View this week</button></div>`;
   }
 

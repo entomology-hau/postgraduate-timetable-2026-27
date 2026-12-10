@@ -84,3 +84,13 @@ dialog{width:min(640px,calc(100vw - 32px));max-height:calc(100dvh - 40px);paddin
 .year-week-notes p{margin:0 0 8px}.year-week-notes span{display:block}
 @media(max-width:1000px){.year-grid{grid-template-columns:1fr;gap:20px}}
 @media(max-width:560px){.year-grid{gap:18px}.year-month-button{min-height:54px;padding:13px 12px;font-size:.9375rem}.year-open-label{font-size:.6875rem}.year-weekday{padding:8px 0;font-size:.6875rem}.year-day{height:61px;padding:4px 2px}.year-day-number{font-size:.8125rem;margin-bottom:3px}.year-event{min-height:30px;padding:5px 1px;text-align:center;border-left-width:2px;font-size:.6875rem}.year-event-code{display:block}.year-event-name{display:none}.year-key-wrap{padding:12px}.year-key>li{gap:8px;font-size:.8125rem}.year-key-code{flex-basis:33px}.year-empty{padding:11px 12px}}
+
+/* Consistent provider colours in all views, with text labels for accessibility. */
+.provider-key{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.session-card.hau{border-left:4px solid var(--hau-text)}
+.session-card.fsc{border-left:4px solid var(--fsc-text)}
+.event-card.hau,.month-event.hau{border-left-color:var(--hau-text);background:var(--hau-bg)}
+.event-card.fsc,.month-event.fsc{border-left-color:var(--fsc-text);background:var(--fsc-bg)}
+.year-key-code.hau{background:var(--hau-bg);color:var(--hau-text);border-color:var(--hau-text)}
+.year-key-code.fsc{background:var(--fsc-bg);color:var(--fsc-text);border-color:var(--fsc-text)}
+@media(max-width:1150px){.provider-key{grid-row:auto}}

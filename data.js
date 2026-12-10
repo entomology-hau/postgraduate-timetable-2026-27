@@ -11,6 +11,7 @@ const TIMETABLE_META = {
   },
   "sourceSha256": "20a819343a5cc68363df6d50c6ce03b4b0cc25aaf68f9eaa6acf6742a84f753b",
   "checkedOn": "2026-12-10",
+  "deliveryRule": "Confirmed by course manager on 10 December 2026: Harper Adams on campus unless specified online; Field Studies Council in person or online as stated.",
   "reviewStatus": "Master workbook reconciled with course-manager date corrections",
   "note": "54 dated entries from 53 relevant workbook cells. GIS is split by delivery mode. The course manager confirmed Monday-Friday attendance for all 15 formerly week-only blocks; the other 39 explicitly dated entries keep their supplied dates. Qualification symbols and legend colours are translated into text; optional status does not establish individual award eligibility. Online course opening/closing dates are milestones. Study and holiday weeks are separate context."
 };
@@ -27,9 +28,9 @@ const MODULES = [
     ],
     "displayDate": "21 September",
     "details": "Monday; September starters only.",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -45,7 +46,9 @@ const MODULES = [
         "basis": "Symbol ● matches the qualification legend",
         "legendCells": "J1 / L1"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -63,9 +66,9 @@ const MODULES = [
     ],
     "displayDate": "22–25 September",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -81,7 +84,9 @@ const MODULES = [
         "basis": "Red fill #A20000 matches all-awards legend; symbol absent",
         "legendCells": "J1 / L1"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -100,9 +105,9 @@ const MODULES = [
     ],
     "displayDate": "5–9 October",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -119,7 +124,9 @@ const MODULES = [
         "legendCells": "J1 / L1"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -135,9 +142,9 @@ const MODULES = [
     ],
     "displayDate": "26–27 October",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "pathway",
     "categoryLabel": "MSc only",
     "credits": null,
@@ -153,7 +160,9 @@ const MODULES = [
         "basis": "Symbol ■ matches the qualification legend",
         "legendCells": "J3:J4 / L3:L4"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -172,9 +181,9 @@ const MODULES = [
     ],
     "displayDate": "16–20 November",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -192,7 +201,9 @@ const MODULES = [
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
       "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -211,9 +222,9 @@ const MODULES = [
     ],
     "displayDate": "4–8 January",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -231,7 +242,9 @@ const MODULES = [
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
       "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -250,9 +263,9 @@ const MODULES = [
     ],
     "displayDate": "25–29 January",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -269,7 +282,9 @@ const MODULES = [
         "legendCells": "J2 / L2"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -288,9 +303,9 @@ const MODULES = [
     ],
     "displayDate": "22–26 February",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -307,7 +322,9 @@ const MODULES = [
         "legendCells": "J2 / L2"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -325,9 +342,9 @@ const MODULES = [
     ],
     "displayDate": "8–11 March",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "pathway",
     "categoryLabel": "MSc only",
     "credits": null,
@@ -343,7 +360,9 @@ const MODULES = [
         "basis": "Symbol ■ matches the qualification legend",
         "legendCells": "J3:J4 / L3:L4"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -362,9 +381,9 @@ const MODULES = [
     ],
     "displayDate": "12–16 April",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -381,7 +400,9 @@ const MODULES = [
         "legendCells": "J2 / L2"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -396,9 +417,9 @@ const MODULES = [
     ],
     "displayDate": "21 September",
     "details": "Monday; September starters only.",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -414,7 +435,9 @@ const MODULES = [
         "basis": "Symbol ● matches the qualification legend",
         "legendCells": "J1 / L1"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -432,9 +455,9 @@ const MODULES = [
     ],
     "displayDate": "22–25 September",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -450,7 +473,9 @@ const MODULES = [
         "basis": "Red fill #A20000 matches all-awards legend; symbol absent",
         "legendCells": "J1 / L1"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -467,9 +492,9 @@ const MODULES = [
     ],
     "displayDate": "7–9 October",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -485,7 +510,9 @@ const MODULES = [
         "basis": "Symbol ● matches the qualification legend",
         "legendCells": "J1 / L1"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -504,9 +531,9 @@ const MODULES = [
     ],
     "displayDate": "19–23 October",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -523,7 +550,9 @@ const MODULES = [
         "legendCells": "L5"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -539,9 +568,9 @@ const MODULES = [
     ],
     "displayDate": "26–27 October",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "pathway",
     "categoryLabel": "MSc only",
     "credits": null,
@@ -557,7 +586,9 @@ const MODULES = [
         "basis": "Symbol ■ matches the qualification legend",
         "legendCells": "J3:J4 / L3:L4"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -573,9 +604,9 @@ const MODULES = [
     ],
     "displayDate": "28–29 October",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -591,7 +622,9 @@ const MODULES = [
         "basis": "Symbol ● matches the qualification legend",
         "legendCells": "J1 / L1"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -606,7 +639,7 @@ const MODULES = [
     ],
     "displayDate": "11 November",
     "details": "Online only, Wednesday 09:00–12:00.",
-    "deliveredBy": "Provider not specified",
+    "deliveredBy": "Harper Adams University",
     "deliveryMode": "online",
     "deliveryType": "Online",
     "category": "advanced",
@@ -624,7 +657,8 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026)."
     },
     "eventLabel": "Online teaching · 09:00–12:00"
   },
@@ -644,9 +678,9 @@ const MODULES = [
     ],
     "displayDate": "16–20 November",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -664,7 +698,9 @@ const MODULES = [
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
       "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks. Shared module aligned across Entomology and IPM.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -679,9 +715,9 @@ const MODULES = [
     ],
     "displayDate": "3 December",
     "details": "Thursday only.",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -697,7 +733,9 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -716,9 +754,9 @@ const MODULES = [
     ],
     "displayDate": "4–8 January",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -736,7 +774,9 @@ const MODULES = [
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
       "dateAdjustment": "Course manager approved publication with no change to the existing draft: retain the week of 4 January 2027. Confirmed 10 December 2026.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -755,9 +795,9 @@ const MODULES = [
     ],
     "displayDate": "25–29 January",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -774,7 +814,9 @@ const MODULES = [
         "legendCells": "L5"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -793,9 +835,9 @@ const MODULES = [
     ],
     "displayDate": "22–26 February",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -812,7 +854,9 @@ const MODULES = [
         "legendCells": "J2 / L2"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -830,9 +874,9 @@ const MODULES = [
     ],
     "displayDate": "8–11 March",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "pathway",
     "categoryLabel": "MSc only",
     "credits": null,
@@ -848,7 +892,9 @@ const MODULES = [
         "basis": "Symbol ■ matches the qualification legend",
         "legendCells": "J3:J4 / L3:L4"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -867,9 +913,9 @@ const MODULES = [
     ],
     "displayDate": "12–16 April",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -886,7 +932,9 @@ const MODULES = [
         "legendCells": "J2 / L2"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -901,9 +949,9 @@ const MODULES = [
     ],
     "displayDate": "14 May",
     "details": "Friday only.",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -919,7 +967,9 @@ const MODULES = [
         "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
         "legendCells": "L5"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -937,9 +987,9 @@ const MODULES = [
     ],
     "displayDate": "1–4 June",
     "details": "Tuesday–Friday.",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -955,7 +1005,9 @@ const MODULES = [
         "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
         "legendCells": "L5"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -974,7 +1026,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1010,7 +1062,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1046,7 +1098,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1078,9 +1130,9 @@ const MODULES = [
     ],
     "displayDate": "21 September",
     "details": "Monday; September starters only.",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -1096,7 +1148,9 @@ const MODULES = [
         "basis": "Symbol ● matches the qualification legend",
         "legendCells": "J1 / L1"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -1114,9 +1168,9 @@ const MODULES = [
     ],
     "displayDate": "22–25 September",
     "details": "Afternoon teaching is shared with Skills in Applied Ecology.",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -1133,7 +1187,9 @@ const MODULES = [
         "legendCells": "J1 / L1"
       },
       "dateBasis": "Explicit days or dates in source cell",
-      "comment": "shared teaching with Skills in Applied Eco for afternoons only"
+      "comment": "shared teaching with Skills in Applied Eco for afternoons only",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -1152,7 +1208,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1188,9 +1244,9 @@ const MODULES = [
     ],
     "displayDate": "5–9 October",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1207,7 +1263,9 @@ const MODULES = [
         "legendCells": "L5"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -1223,9 +1281,9 @@ const MODULES = [
     ],
     "displayDate": "26–27 October",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "pathway",
     "categoryLabel": "MSc only",
     "credits": null,
@@ -1241,7 +1299,9 @@ const MODULES = [
         "basis": "Symbol ■ matches the qualification legend",
         "legendCells": "J3:J4 / L3:L4"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -1260,9 +1320,9 @@ const MODULES = [
     ],
     "displayDate": "25–29 January",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1279,7 +1339,9 @@ const MODULES = [
         "legendCells": "L5"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -1298,7 +1360,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1474,9 +1536,9 @@ const MODULES = [
     ],
     "displayDate": "8–11 March",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "pathway",
     "categoryLabel": "MSc only",
     "credits": null,
@@ -1492,7 +1554,9 @@ const MODULES = [
         "basis": "Symbol ■ matches the qualification legend",
         "legendCells": "J3:J4 / L3:L4"
       },
-      "dateBasis": "Explicit days or dates in source cell"
+      "dateBasis": "Explicit days or dates in source cell",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -1582,7 +1646,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1688,7 +1752,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1724,7 +1788,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "msc",
     "categoryLabel": "PgC + PgD + MSc",
     "credits": null,
@@ -1760,9 +1824,9 @@ const MODULES = [
     ],
     "displayDate": "10–14 May",
     "details": "",
-    "deliveredBy": "Provider not specified",
-    "deliveryMode": "unspecified",
-    "deliveryType": "Delivery not specified",
+    "deliveredBy": "Harper Adams University",
+    "deliveryMode": "campus",
+    "deliveryType": "On campus",
     "category": "advanced",
     "categoryLabel": "PgD + MSc",
     "credits": null,
@@ -1779,7 +1843,9 @@ const MODULES = [
         "legendCells": "J2 / L2"
       },
       "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
-      "originalSchedulePrecision": "week"
+      "originalSchedulePrecision": "week",
+      "providerBasis": "Course-manager confirmed default: Harper Adams University delivers non-FSC modules (10 December 2026).",
+      "deliveryBasis": "Course-manager confirmed default: Harper Adams teaching is on campus unless explicitly stated otherwise (10 December 2026)."
     }
   },
   {
@@ -1798,7 +1864,7 @@ const MODULES = [
     "details": "Rhyd-y-creuau",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1834,7 +1900,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1870,7 +1936,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1906,7 +1972,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,
@@ -1942,7 +2008,7 @@ const MODULES = [
     "details": "Preston Montford",
     "deliveredBy": "Field Studies Council",
     "deliveryMode": "field",
-    "deliveryType": "FSC in person",
+    "deliveryType": "In person",
     "category": "module",
     "categoryLabel": "Optional module",
     "credits": null,

@@ -82,6 +82,10 @@ Optional status does not establish which awards may choose a module. Options rem
 - FSC in-person locations come from M7: Preston Montford unless the cell specifies Rhyd-y-creuau (Ferns, M55).
 - December study/holiday weeks apply to Entomology/IPM only; the corresponding Biological Recording cells are blank. March study weeks apply to all three courses. They sit outside teaching counts and next-session logic, and do not hide the QGIS closure.
 
+### Delivery and provider defaults
+
+On 10 December 2026, the course manager confirmed the default: all Harper Adams teaching is on campus unless explicitly stated otherwise. The 32 previously unspecified entries are now Harper Adams campus sessions; the already-online Global Challenges entry also has Harper Adams as its provider. All Field Studies Council in-person and online entries retain their supplied delivery modes. All 54 records now have a provider and mode: 33 Harper Adams on campus, 2 Harper Adams online, 13 FSC in person and 6 FSC online. Teaching dates, qualifications and other module information remain unchanged. Provider colours are green for Harper Adams and orange for FSC, with text labels and theme-specific palettes. The delivery filter includes each provider/mode combination and an all-online option.
+
 ## Behaviour
 
 The default is the selected course's upcoming list. Course choice and light/dark theme are stored locally when storage is available. URLs support course, view, date and full-year list scope.
