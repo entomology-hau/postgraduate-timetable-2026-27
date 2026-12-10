@@ -106,6 +106,67 @@
     return next ? [{ module, date: next, sortDate: next, weekOnly: false }] : [];
   }).sort((a, b) => a.sortDate.localeCompare(b.sortDate) || Number(a.weekOnly) - Number(b.weekOnly) || a.module.title.localeCompare(b.module.title));
 
+  // Display abbreviations stay consistent between months and filter changes.
+  const yearLabelKey = module => `${module.title}|${eventText(module)}`;
+  const yearLabels = (() => {
+    const names = {
+      'Induction': ['IND', 'Induction'],
+      'Skills in Applied Ecology': ['SAE', 'Skills'],
+      'Fundamentals of Entomology': ['ENT', 'Fund.'],
+      'Experimental Design & Analysis': ['EDA', 'EDA'],
+      'Biological Control': ['BCO', 'Bio control'],
+      'Insect Systematics & Diversity': ['SYS', 'System.'],
+      'Human Insect Interactions': ['HII', 'Human–insect'],
+      'Insect Biology': ['IB', 'Insect biology'],
+      'Insect Ecology & Conservation': ['IEC', 'Insect ecology'],
+      'Pest Biology': ['PEB', 'Pest biology'],
+      'Plant Protection Products': ['PPP', 'PPP'],
+      'Forest & Woodland Management': ['FWM', 'Forest'],
+      'Global Challenges for Sustainable Futures': ['GCF', 'Global'],
+      'Crop Management Principles (first block)': ['CP1', 'Crop princ.'],
+      'Crop Management Practices (second block)': ['CP2', 'Crop prac.'],
+      'Regenerative Approaches for Contemporary Farming Systems': ['REG', 'Regen.'],
+      'Biological Recording and Surveying': ['BRS', 'BRS'],
+      'Broadleaf Trees: Summer Identification, Ecology and Surveying': ['TSM', 'Summer trees'],
+      'Broadleaf and Conifer Trees: Winter Identification and Ecology': ['TWI', 'Winter trees'],
+      'Terrestrial Mammals: Ecology, Conservation and Surveying': ['MAM', 'Mammals'],
+      'Freshwater Invertebrates: Ecology, Conservation and Identification': ['FWI', 'Freshw.'],
+      'Fungi: Ecology and Identification': ['FUN', 'Fungi'],
+      'Discovering Geographical Information Systems using QGIS': ['QG', 'QGIS'],
+      'Lichens: Ecology and Identification': ['LIC', 'Lichens'],
+      'Geographical Information Systems': ['GIS', 'GIS'],
+      'Amphibians and Reptiles: Ecology, Conservation and Surveying': ['AMP', 'Amphibs'],
+      'Botanical Skills': ['BOT', 'Botany'],
+      'Environmental Change and Ecological Monitoring': ['ECM', 'Env. change'],
+      'Ferns: Ecology and Identification': ['FER', 'Ferns'],
+      'Pollinators: Ecology, Identification and Surveying': ['POL', 'Pollinators'],
+      'Bats: Ecology, Conservation and Surveying': ['BAT', 'Bats'],
+      'Grasses, Sedges and Rushes: Ecology and Identification': ['GRS', 'Grasses'],
+      'Habitat Surveying': ['HAB', 'Habitats']
+    };
+    const labels = new Map(), used = new Set();
+    const examples = new Map(MODULES.map(module => [yearLabelKey(module), module]));
+    [...examples.entries()].sort(([a], [b]) => a.localeCompare(b)).forEach(([key, module]) => {
+      const initials = module.title.split(/[^A-Za-z]+/).filter(word => word && !/^(and|the|in|for|of|using)$/i.test(word)).slice(0, 3).map(word => word[0]).join('').toUpperCase();
+      let [base, name] = names[module.title] || [initials || 'MOD', module.title.split(':')[0]];
+      if (/\bQGIS\b/i.test(module.title)) {
+        if (/\bopens\b/i.test(eventText(module))) [base, name] = ['QO', 'QGIS opens'];
+        else if (/\bcloses\b/i.test(eventText(module))) [base, name] = ['QC', 'QGIS closes'];
+        else if (/\bwebinar\b/i.test(eventText(module))) [base, name] = ['QW', 'QGIS webinar'];
+      } else if (module.title === 'Geographical Information Systems') {
+        if (/teams/i.test(eventText(module))) [base, name] = ['GT', 'GIS Teams'];
+        else if (/campus/i.test(eventText(module))) [base, name] = ['GC', 'GIS campus'];
+      } else if (module.title === 'Global Challenges for Sustainable Futures' && /online/i.test(eventText(module))) {
+        [base, name] = ['GCO', 'Global online'];
+      }
+      let code = base, suffix = 2;
+      while (used.has(code)) code = `${base.slice(0, Math.max(1, 3 - String(suffix).length))}${suffix++}`;
+      used.add(code);
+      labels.set(key, { code, name });
+    });
+    return labels;
+  })();
+
   const params = new URLSearchParams(location.search);
   const courseFrom = value => value === 'ipm' ? 'Integrated Pest Management' : courses.find(course => course === value || course.toLowerCase().replace(/\s+/g, '-') === value);
   const recognisedCourse = courseFrom(location.hash.slice(1)) || courseFrom(params.get('course'));
@@ -272,14 +333,35 @@
   }
 
   function renderYear(items) {
+    const weekdays = [['Mon', 'Monday'], ['Tue', 'Tuesday'], ['Wed', 'Wednesday'], ['Thu', 'Thursday'], ['Fri', 'Friday'], ['Sat', 'Saturday'], ['Sun', 'Sunday']];
     return `<div class="year-grid">${months.map(month => {
-      const matches = items.filter(module => overlaps(module, `${month}-01`, monthEnd(month)));
-      const dates = datesFor(matches).filter(iso => iso.startsWith(month));
+      const first = `${month}-01`, last = monthEnd(month), gridStart = monday(first);
+      const matches = items.filter(module => overlaps(module, first, last));
       const blocks = matches.filter(isWeekOnly);
-      const count = `${plural(dates.length, 'exact date')}${blocks.length ? ` · ${plural(blocks.length, 'block')} with days TBC` : ''}`;
-      const reviewCount = matches.filter(module => module.reviewNote).length;
-      const titles = unique(matches.map(module => module.title));
-      return `<button type="button" class="year-card${month === today.slice(0, 7) ? ' today' : ''}" data-month="${month}" aria-label="Open ${escapeHTML(monthLabel(month))}, ${escapeHTML(count)}${reviewCount ? ', includes a date to check' : ''}"><span class="year-month">${escapeHTML(monthLabel(month))}</span><span class="year-count">${escapeHTML(count)}</span><span class="year-preview">${titles.length ? titles.slice(0, 3).map(title => `<span>${escapeHTML(title)}</span>`).join('') : '<span>No entries listed</span>'}${titles.length > 3 ? `<span>And ${titles.length - 3} more</span>` : ''}</span>${reviewCount ? `<span class="source-review">${reviewCount} ${reviewCount === 1 ? 'entry has' : 'entries have'} a date to check.</span>` : ''}<span class="details-link">View month</span></button>`;
+      const gridDays = Math.ceil((((date(first).getDay() + 6) % 7) + date(last).getDate()) / 7) * 7;
+      const rows = [];
+      for (let offset = 0; offset < gridDays; offset += 7) {
+        const cells = [];
+        for (let day = 0; day < 7; day++) {
+          const iso = addDays(gridStart, offset + day);
+          if (!iso.startsWith(month)) { cells.push('<td class="year-day outside"></td>'); continue; }
+          const modules = forDate(matches, iso), isToday = iso === today;
+          const events = modules.map(module => {
+            const label = yearLabels.get(yearLabelKey(module));
+            const fullLabel = `${module.title}${eventText(module) ? ` — ${eventText(module)}` : ''}, ${format(iso, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, ${module.categoryLabel}${module.reviewNote ? ', date needs checking' : ''}`;
+            return `<button type="button" class="year-event ${provider(module)}${isMilestone(module) ? ' milestone' : ''}${module.reviewNote ? ' needs-review' : ''}" data-id="${ids.get(module)}" aria-label="View ${escapeHTML(fullLabel)}" title="${escapeHTML(fullLabel)}"><span class="year-event-code" aria-hidden="true">${escapeHTML(label.code)}</span><span class="year-event-name" aria-hidden="true">${escapeHTML(label.name)}</span></button>`;
+          }).join('');
+          cells.push(`<td class="year-day${isToday ? ' today' : ''}${modules.length ? ' has-events' : ''}"><time class="year-day-number" datetime="${iso}"${isToday ? ' aria-current="date"' : ''}>${date(iso).getDate()}${isToday ? '<span class="sr-only">, today</span>' : ''}</time><div class="year-day-events">${events}</div></td>`);
+        }
+        rows.push(`<tr>${cells.join('')}</tr>`);
+      }
+      const entries = new Map(matches.map(module => [yearLabelKey(module), module]));
+      const key = entries.size ? `<div class="year-key-wrap"><p class="year-key-label" id="year-key-${month}">Month key</p><ul class="year-key" aria-labelledby="year-key-${month}">${[...entries.values()].map(module => {
+        const label = yearLabels.get(yearLabelKey(module));
+        return `<li><span class="year-key-code">${escapeHTML(label.code)}</span><span class="year-key-text">${escapeHTML(module.title)}${eventText(module) ? `<span class="year-key-event">${escapeHTML(eventText(module))}</span>` : ''}${reviewMarkup(module)}</span></li>`;
+      }).join('')}</ul></div>` : '<p class="year-empty">No scheduled entries</p>';
+      const undated = blocks.length ? `<div class="year-week-notes">${blocks.map(module => `<p><button type="button" class="text-button" data-id="${ids.get(module)}">${escapeHTML(module.title)}</button><span>${escapeHTML(scheduleSummary(module))}</span></p>`).join('')}</div>` : '';
+      return `<section class="year-month-card" aria-labelledby="year-caption-${month}"><table class="year-calendar"><caption id="year-caption-${month}"><button type="button" class="year-month-button" data-month="${month}" aria-label="Open ${escapeHTML(monthLabel(month))} in month view">${escapeHTML(monthLabel(month))}<span class="year-open-label" aria-hidden="true">View month</span></button></caption><thead><tr>${weekdays.map(([short, full]) => `<th scope="col" class="year-weekday"><abbr title="${full}">${short}</abbr></th>`).join('')}</tr></thead><tbody>${rows.join('')}</tbody></table>${key}${undated}</section>`;
     }).join('')}</div>`;
   }
 
@@ -469,8 +551,8 @@
     if (state.search.trim()) filters.push(`Search: ${state.search.trim()}`);
     const rows = items.map(module => `<tr><td><strong>${escapeHTML(module.title)}</strong>${eventMarkup(module)}${module.credits == null ? '' : `<br>${module.credits} credits`}</td><td>${isWeekOnly(module) ? escapeHTML(scheduleSummary(module)) : periodDates(module).map(iso => escapeHTML(format(iso, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }))).join('<br>')}${module.displayDate ? `<br>Timetable label: ${escapeHTML(module.displayDate)}` : ''}</td><td>${provider(module) === 'other' ? '' : `${escapeHTML(module.deliveredBy)}<br>`}${escapeHTML(module.deliveryType)}<br>${escapeHTML(module.categoryLabel)}</td><td class="print-notes">${reviewMarkup(module)}${escapeHTML(module.details || '—')}</td></tr>`).join('');
     const periodTable = periods.length ? `<h2>Study and holiday weeks</h2><p>Course calendar notes for this view; module filters do not change these periods. Other dated course entries, including online milestones, still apply.</p><table class="print-periods"><thead><tr><th scope="col">Week commencing</th><th scope="col">Calendar note</th></tr></thead><tbody>${periods.map(period => `<tr><td>${escapeHTML(format(period.weekStart))}</td><td>${escapeHTML(period.label)}</td></tr>`).join('')}</tbody></table>` : '';
-    el.printArea.innerHTML = `<h1>Applied Ecology postgraduate timetable</h1><h2>${escapeHTML(state.course)}</h2><p>${escapeHTML(el.navLabel.textContent)} · ${escapeHTML(filters.join(' · '))}</p><p>Dates and teaching weeks are shown as supplied. Online course opening and closing dates are milestones. Check any date notes before making attendance arrangements.</p>
-      ${items.length ? `<table class="print-table"><thead><tr><th scope="col">Module or event</th><th scope="col">Dates or teaching week${state.view === 'week' || state.view === 'month' ? ' in this view' : ''}</th><th scope="col">Delivery and award</th><th scope="col">Schedule notes</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>No matching dates or teaching weeks in this view.</p>'}${periodTable}`;
+    el.printArea.innerHTML = `<h1>Applied Ecology postgraduate timetable</h1><h2>${escapeHTML(state.course)}</h2><p>${escapeHTML(el.navLabel.textContent)} · ${escapeHTML(filters.join(' · '))}</p><p>Scheduled dates follow the course timetable and confirmed teaching arrangements. Online course opening and closing dates are milestones. Check module information for session times and rooms.</p>
+      ${items.length ? `<table class="print-table"><thead><tr><th scope="col">Module or event</th><th scope="col">Scheduled dates${state.view === 'week' || state.view === 'month' ? ' in this view' : ''}</th><th scope="col">Delivery and award</th><th scope="col">Schedule notes</th></tr></thead><tbody>${rows}</tbody></table>` : '<p>No matching scheduled dates in this view.</p>'}${periodTable}`;
   }
   el.printBtn.addEventListener('click', () => { preparePrint(); window.print(); });
   window.addEventListener('beforeprint', preparePrint);

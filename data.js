@@ -12,7 +12,7 @@ const TIMETABLE_META = {
   "sourceSha256": "20a819343a5cc68363df6d50c6ce03b4b0cc25aaf68f9eaa6acf6742a84f753b",
   "checkedOn": "2026-12-10",
   "reviewStatus": "Master workbook reconciled with course-manager date corrections",
-  "note": "54 dated entries or teaching blocks from 53 relevant workbook cells. GIS is split by delivery mode. Fifteen blocks identify a week only. Qualification symbols and legend colours are translated into text; optional status does not establish individual award eligibility. Online course opening/closing dates are milestones. Study and holiday weeks are separate context."
+  "note": "54 dated entries from 53 relevant workbook cells. GIS is split by delivery mode. The course manager confirmed Monday-Friday attendance for all 15 formerly week-only blocks; the other 39 explicitly dated entries keep their supplied dates. Qualification symbols and legend colours are translated into text; optional status does not establish individual award eligibility. Online course opening/closing dates are milestones. Study and holiday weeks are separate context."
 };
 const MODULES = [
   {
@@ -87,12 +87,18 @@ const MODULES = [
   {
     "course": "Entomology",
     "title": "Fundamentals of Entomology",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2026-10-05",
     "startDate": "2026-10-05",
-    "endDate": "2026-10-11",
-    "deliveryDates": [],
-    "displayDate": "Week of 5 October",
+    "endDate": "2026-10-09",
+    "deliveryDates": [
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09"
+    ],
+    "displayDate": "5–9 October",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -112,7 +118,8 @@ const MODULES = [
         "basis": "Symbol ● matches the qualification legend",
         "legendCells": "J1 / L1"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -152,12 +159,18 @@ const MODULES = [
   {
     "course": "Entomology",
     "title": "Biological Control",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2026-11-16",
     "startDate": "2026-11-16",
-    "endDate": "2026-11-22",
-    "deliveryDates": [],
-    "displayDate": "Week of 16 November",
+    "endDate": "2026-11-20",
+    "deliveryDates": [
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20"
+    ],
+    "displayDate": "16–20 November",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -177,19 +190,26 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied",
-      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks."
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
     "course": "Entomology",
     "title": "Insect Systematics & Diversity",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-01-04",
     "startDate": "2027-01-04",
-    "endDate": "2027-01-10",
-    "deliveryDates": [],
-    "displayDate": "Week of 4 January",
+    "endDate": "2027-01-08",
+    "deliveryDates": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08"
+    ],
+    "displayDate": "4–8 January",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -209,19 +229,26 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied",
-      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks."
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
     "course": "Entomology",
     "title": "Human Insect Interactions",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-01-25",
     "startDate": "2027-01-25",
-    "endDate": "2027-01-31",
-    "deliveryDates": [],
-    "displayDate": "Week of 25 January",
+    "endDate": "2027-01-29",
+    "deliveryDates": [
+      "2027-01-25",
+      "2027-01-26",
+      "2027-01-27",
+      "2027-01-28",
+      "2027-01-29"
+    ],
+    "displayDate": "25–29 January",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -241,18 +268,25 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
     "course": "Entomology",
     "title": "Insect Biology",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-02-22",
     "startDate": "2027-02-22",
-    "endDate": "2027-02-28",
-    "deliveryDates": [],
-    "displayDate": "Week of 22 February",
+    "endDate": "2027-02-26",
+    "deliveryDates": [
+      "2027-02-22",
+      "2027-02-23",
+      "2027-02-24",
+      "2027-02-25",
+      "2027-02-26"
+    ],
+    "displayDate": "22–26 February",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -272,7 +306,8 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -314,12 +349,18 @@ const MODULES = [
   {
     "course": "Entomology",
     "title": "Insect Ecology & Conservation",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-04-12",
     "startDate": "2027-04-12",
-    "endDate": "2027-04-18",
-    "deliveryDates": [],
-    "displayDate": "Week of 12 April",
+    "endDate": "2027-04-16",
+    "deliveryDates": [
+      "2027-04-12",
+      "2027-04-13",
+      "2027-04-14",
+      "2027-04-15",
+      "2027-04-16"
+    ],
+    "displayDate": "12–16 April",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -339,7 +380,8 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -449,12 +491,18 @@ const MODULES = [
   {
     "course": "Integrated Pest Management",
     "title": "Forest & Woodland Management",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2026-10-19",
     "startDate": "2026-10-19",
-    "endDate": "2026-10-25",
-    "deliveryDates": [],
-    "displayDate": "Week of 19 October",
+    "endDate": "2026-10-23",
+    "deliveryDates": [
+      "2026-10-19",
+      "2026-10-20",
+      "2026-10-21",
+      "2026-10-22",
+      "2026-10-23"
+    ],
+    "displayDate": "19–23 October",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -474,7 +522,8 @@ const MODULES = [
         "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
         "legendCells": "L5"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -582,12 +631,18 @@ const MODULES = [
   {
     "course": "Integrated Pest Management",
     "title": "Biological Control",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2026-11-16",
     "startDate": "2026-11-16",
-    "endDate": "2026-11-22",
-    "deliveryDates": [],
-    "displayDate": "Week of 16 November",
+    "endDate": "2026-11-20",
+    "deliveryDates": [
+      "2026-11-16",
+      "2026-11-17",
+      "2026-11-18",
+      "2026-11-19",
+      "2026-11-20"
+    ],
+    "displayDate": "16–20 November",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -607,8 +662,9 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied",
-      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks. Shared module aligned across Entomology and IPM."
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "dateAdjustment": "Course-manager correction, 10 December 2026: Biological Control and Insect Systematics & Diversity exchanged teaching weeks. Shared module aligned across Entomology and IPM.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -647,12 +703,18 @@ const MODULES = [
   {
     "course": "Integrated Pest Management",
     "title": "Plant Protection Products",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-01-04",
     "startDate": "2027-01-04",
-    "endDate": "2027-01-10",
-    "deliveryDates": [],
-    "displayDate": "Week of 4 January",
+    "endDate": "2027-01-08",
+    "deliveryDates": [
+      "2027-01-04",
+      "2027-01-05",
+      "2027-01-06",
+      "2027-01-07",
+      "2027-01-08"
+    ],
+    "displayDate": "4–8 January",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -672,19 +734,26 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied",
-      "dateAdjustment": "Course manager approved publication with no change to the existing draft: retain the week of 4 January 2027. Confirmed 10 December 2026."
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "dateAdjustment": "Course manager approved publication with no change to the existing draft: retain the week of 4 January 2027. Confirmed 10 December 2026.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
     "course": "Integrated Pest Management",
     "title": "Human Insect Interactions",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-01-25",
     "startDate": "2027-01-25",
-    "endDate": "2027-01-31",
-    "deliveryDates": [],
-    "displayDate": "Week of 25 January",
+    "endDate": "2027-01-29",
+    "deliveryDates": [
+      "2027-01-25",
+      "2027-01-26",
+      "2027-01-27",
+      "2027-01-28",
+      "2027-01-29"
+    ],
+    "displayDate": "25–29 January",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -704,18 +773,25 @@ const MODULES = [
         "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
         "legendCells": "L5"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
     "course": "Integrated Pest Management",
     "title": "Crop Management Principles (first block)",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-02-22",
     "startDate": "2027-02-22",
-    "endDate": "2027-02-28",
-    "deliveryDates": [],
-    "displayDate": "Week of 22 February",
+    "endDate": "2027-02-26",
+    "deliveryDates": [
+      "2027-02-22",
+      "2027-02-23",
+      "2027-02-24",
+      "2027-02-25",
+      "2027-02-26"
+    ],
+    "displayDate": "22–26 February",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -735,7 +811,8 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -777,12 +854,18 @@ const MODULES = [
   {
     "course": "Integrated Pest Management",
     "title": "Crop Management Practices (second block)",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-04-12",
     "startDate": "2027-04-12",
-    "endDate": "2027-04-18",
-    "deliveryDates": [],
-    "displayDate": "Week of 12 April",
+    "endDate": "2027-04-16",
+    "deliveryDates": [
+      "2027-04-12",
+      "2027-04-13",
+      "2027-04-14",
+      "2027-04-15",
+      "2027-04-16"
+    ],
+    "displayDate": "12–16 April",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -802,7 +885,8 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -1091,12 +1175,18 @@ const MODULES = [
   {
     "course": "Biological Recording",
     "title": "Fundamentals of Entomology",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2026-10-05",
     "startDate": "2026-10-05",
-    "endDate": "2026-10-11",
-    "deliveryDates": [],
-    "displayDate": "Week of 5 October",
+    "endDate": "2026-10-09",
+    "deliveryDates": [
+      "2026-10-05",
+      "2026-10-06",
+      "2026-10-07",
+      "2026-10-08",
+      "2026-10-09"
+    ],
+    "displayDate": "5–9 October",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -1116,7 +1206,8 @@ const MODULES = [
         "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
         "legendCells": "L5"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -1156,12 +1247,18 @@ const MODULES = [
   {
     "course": "Biological Recording",
     "title": "Human Insect Interactions",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-01-25",
     "startDate": "2027-01-25",
-    "endDate": "2027-01-31",
-    "deliveryDates": [],
-    "displayDate": "Week of 25 January",
+    "endDate": "2027-01-29",
+    "deliveryDates": [
+      "2027-01-25",
+      "2027-01-26",
+      "2027-01-27",
+      "2027-01-28",
+      "2027-01-29"
+    ],
+    "displayDate": "25–29 January",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -1181,7 +1278,8 @@ const MODULES = [
         "basis": "Grey fill #808080 matches Option legend; award-specific choice rules not supplied",
         "legendCells": "L5"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
@@ -1649,12 +1747,18 @@ const MODULES = [
   {
     "course": "Biological Recording",
     "title": "Environmental Change and Ecological Monitoring",
-    "schedulePrecision": "week",
+    "schedulePrecision": "dates",
     "weekStart": "2027-05-10",
     "startDate": "2027-05-10",
-    "endDate": "2027-05-16",
-    "deliveryDates": [],
-    "displayDate": "Week of 10 May",
+    "endDate": "2027-05-14",
+    "deliveryDates": [
+      "2027-05-10",
+      "2027-05-11",
+      "2027-05-12",
+      "2027-05-13",
+      "2027-05-14"
+    ],
+    "displayDate": "10–14 May",
     "details": "",
     "deliveredBy": "Provider not specified",
     "deliveryMode": "unspecified",
@@ -1674,7 +1778,8 @@ const MODULES = [
         "basis": "Symbol ♦ matches the qualification legend",
         "legendCells": "J2 / L2"
       },
-      "dateBasis": "Teaching week only; individual days not supplied"
+      "dateBasis": "Course-manager confirmation, 10 December 2026: week blocks run Monday-Friday unless specific days are supplied.",
+      "originalSchedulePrecision": "week"
     }
   },
   {
