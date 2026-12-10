@@ -1,467 +1,84 @@
-<!DOCTYPE html>
-<html lang="en">
+<!doctype html>
+<html lang="en-GB">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>Postgraduate Timetable Calendar</title>
-<style>
-:root {
-  --bg:#f6f8fc; --panel:#fff; --line:#d9e2ef; --text:#1f2937; --muted:#6b7280; --shadow:0 8px 24px rgba(15,23,42,.08);
-  --msc:#dbeafe; --pgd:#ede9fe; --pgc:#dcfce7; --optional:#f3f4f6; --accent:#1d4ed8;
-  --control-bg:#fff; --input-bg:#fff; --placeholder-bg:#f8fafc; --pill-bg:#fff;
-}
-html[data-theme="dark"] {
-  --bg:#0b1220; --panel:#111827; --line:#334155; --text:#e5eefc; --muted:#94a3b8; --shadow:0 12px 28px rgba(2,6,23,.45);
-  --msc:#1e3a5f; --pgd:#3b2c5a; --pgc:#163827; --optional:#1f2937; --accent:#60a5fa;
-  --control-bg:#0f172a; --input-bg:#0f172a; --placeholder-bg:#0f172a; --pill-bg:#111827;
-}
-*{box-sizing:border-box} body{margin:0;font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);transition:background .2s ease,color .2s ease}
-.shell{max-width:1600px;margin:0 auto;padding:24px}
-.hero,.panel,.month-card,.calendar-card,.list-card{background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:var(--shadow)}
-.hero{padding:24px;margin-bottom:18px}
-.hero h1{margin:0 0 8px;font-size:2rem} .hero p{margin:0;color:var(--muted);line-height:1.6}
-.controls{display:grid;grid-template-columns:1.2fr 1fr auto auto;gap:12px;margin-bottom:16px}
-.panel{padding:14px 16px}
-label{display:block;font-size:.84rem;font-weight:700;color:var(--muted);margin-bottom:8px}
-select,input,button{font:inherit}
-select,input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--input-bg);color:var(--text)}
-.view-toggle{display:flex;gap:8px;flex-wrap:wrap;align-items:end}
-.view-btn,.nav-btn{border:1px solid var(--line);background:var(--control-bg);color:var(--text);border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700}
-.view-btn.active,.nav-btn:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.nav-wrap{display:flex;gap:8px;align-items:end;justify-content:flex-end}
-.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(320px,.8fr);gap:16px;align-items:start}
-.layout.detail-collapsed{grid-template-columns:minmax(0,1fr)}
-#main{min-width:0}
-#detail{position:sticky;top:12px;padding:18px;max-height:calc(100vh - 24px);overflow:auto}
-#detail h2{margin:0 0 8px;font-size:1.15rem}
-.detail-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
-.detail-controls{display:flex;gap:8px;flex-shrink:0}
-.panel-toggle{border:1px solid var(--line);background:var(--control-bg);color:var(--text);border-radius:999px;padding:8px 12px;cursor:pointer;font-weight:700}
-.panel-toggle:hover{background:var(--accent);color:#fff;border-color:var(--accent)}
-.floating-toggle{position:sticky;top:12px;justify-self:end;z-index:20;display:none;border:1px solid var(--line);background:var(--control-bg);color:var(--text);border-radius:999px;padding:10px 14px;cursor:pointer;font-weight:700;box-shadow:var(--shadow)}
-.layout.detail-collapsed .floating-toggle{display:inline-flex}
-.layout.detail-collapsed #detail{display:none}
-.lead{color:var(--muted);line-height:1.55}
-.legend{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
-.pill{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;border:1px solid var(--line);font-size:.85rem;font-weight:700;background:var(--pill-bg)}
-.dot{width:12px;height:12px;border-radius:999px;display:inline-block}
-.dot.pathway{background:#60a5fa}
-.dot.advanced{background:linear-gradient(135deg,#60a5fa 0 50%,#8b5cf6 50% 100%)}
-.dot.msc{background:#22c55e}
-.dot.module{background:#94a3b8}
-.dot.hau{background:#0f766e}
-.dot.fsc{background:#b45309}
-.summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:16px}
-.stat{padding:14px 16px}
-.stat h3{margin:0;font-size:1.5rem} .stat p{margin:4px 0 0;color:var(--muted)}
-.year-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
-.month-card{padding:14px;min-width:0}
-.month-card h3,.calendar-card h3{margin:0 0 10px;font-size:1.02rem}
-.calendar-card{padding:14px}
-.month-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
-.weekday-row,.days-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.weekday{font-size:.76rem;color:var(--muted);font-weight:700;text-align:center;padding:4px 0}
-.day{min-height:96px;border:1px solid var(--line);border-radius:12px;padding:6px;background:var(--control-bg);display:flex;flex-direction:column;gap:4px;overflow:hidden}
-.day.outside{background:var(--placeholder-bg);color:var(--muted)}
-.day.todayfocus{outline:2px solid #93c5fd}
-.daynum{font-size:.78rem;font-weight:700;color:var(--text)}
-.event{border:0;border-radius:8px;padding:6px 7px;text-align:left;font-size:.72rem;line-height:1.25;cursor:pointer;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-left:5px solid transparent;box-shadow:inset 0 0 0 1px rgba(15,23,42,.05)}
-.week-col .event{white-space:normal;overflow-wrap:anywhere;word-break:break-word;text-overflow:clip;display:block;width:100%;min-width:0}
-.event.pathway{background:var(--msc)}
-.event.advanced{background:linear-gradient(135deg,var(--msc) 0 50%,var(--pgd) 50% 100%)}
-.event.msc{background:var(--pgc)}
-.event.module{background:var(--optional)}
-.event.hau{border-left-color:#0f766e}
-.event.fsc{border-left-color:#b45309}
-.event.optional{box-shadow:inset 0 0 0 2px rgba(107,114,128,.22)}
-.week-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
-.week-col{border:1px solid var(--line);border-radius:14px;padding:10px;background:var(--control-bg);min-height:220px;min-width:0}
-.week-col h4{margin:0 0 8px;font-size:.9rem}
-.empty-note{color:var(--muted);font-size:.85rem}
-.list-wrap{display:grid;gap:12px}
-.list-card{padding:14px;border-left:8px solid transparent}
-.list-card.hau{border-left-color:#0f766e}
-.list-card.fsc{border-left-color:#b45309}
-.list-card.optional{background-image:linear-gradient(0deg, rgba(107,114,128,.05), rgba(107,114,128,.05))}
-.list-card h3{margin:0 0 6px;font-size:1rem}
-.meta{color:var(--muted);font-size:.88rem;line-height:1.55}
-.tag-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.tag{padding:6px 9px;border-radius:999px;background:var(--placeholder-bg);border:1px solid var(--line);font-size:.75rem;font-weight:700;color:var(--text)}
-.tag.hau{background:#ecfdf5;border-color:#a7f3d0;color:#065f46}
-.tag.fsc{background:#fff7ed;border-color:#fed7aa;color:#9a3412}
-.tag.optional{background:#f3f4f6;border-color:#d1d5db;color:#4b5563}
-.detail-block{padding:12px 0;border-top:1px solid var(--line)}
-.detail-block:first-of-type{border-top:0}
-.detail-label{font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;font-weight:800;color:#64748b;margin-bottom:6px}
-.detail-value{line-height:1.55;white-space:pre-wrap}
-.placeholder{padding:14px;border:1px dashed var(--line);background:var(--placeholder-bg);border-radius:16px;color:var(--text);line-height:1.55}
-.hidden{display:none !important}
-html[data-theme="dark"] .event{box-shadow:inset 0 0 0 1px rgba(148,163,184,.18);color:var(--text)}
-html[data-theme="dark"] .event.optional{box-shadow:inset 0 0 0 2px rgba(148,163,184,.3)}
-html[data-theme="dark"] .tag.hau{background:#052e2b;border-color:#0f766e;color:#99f6e4}
-html[data-theme="dark"] .tag.fsc{background:#3a1d08;border-color:#b45309;color:#fdba74}
-html[data-theme="dark"] .tag.optional{background:#1f2937;border-color:#475569;color:#cbd5e1}
-@media (max-width:1100px){.layout{grid-template-columns:1fr} #detail{position:static} .controls,.summary,.year-grid{grid-template-columns:1fr} .week-grid{grid-template-columns:1fr}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="The 2026–27 postgraduate timetable for Entomology, Integrated Pest Management and Biological Recording at Harper Adams University.">
+  <meta name="theme-color" content="#10295d">
+  <title>Postgraduate timetable 2026–27 | Harper Adams University</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="data.js" defer></script>
+  <script src="app.js" defer></script>
 </head>
 <body>
-<div class="shell">
-  <section class="hero">
-    <h1>Postgraduate Courses Calendar</h1>
-    <p>Select a course, then switch between the full academic year calendar, month view, week view, or a chronological list. Click any module to open its details. The calendar shows modules on every delivery day, not just the starting date.</p>
-    <div class="legend">
-      <span class="pill"><span class="dot pathway"></span>MSc only</span>
-      <span class="pill"><span class="dot advanced"></span>PgD + MSc</span>
-      <span class="pill"><span class="dot msc"></span>PgC + PgD + MSc</span>
-      <span class="pill"><span class="dot module"></span>Optional module</span>
-      <span class="pill"><span class="dot hau"></span>Harper Adams delivery</span>
-      <span class="pill"><span class="dot fsc"></span>Field Study Council delivery</span>
-    </div>
-  </section>
-
-  <section class="controls">
-    <div class="panel">
-      <label for="courseSelect">Course</label>
-      <select id="courseSelect"></select>
-    </div>
-    <div class="panel">
-      <label for="searchInput">Search</label>
-      <input id="searchInput" placeholder="Search module title, delivery, or credits" />
-    </div>
-    <div class="panel view-toggle">
-      <button class="view-btn active" data-view="year">Year calendar</button>
-      <button class="view-btn" data-view="month">Month</button>
-      <button class="view-btn" data-view="week">Week</button>
-      <button class="view-btn" data-view="list">List</button>
-    </div>
-    <div class="panel nav-wrap">
-      <button class="nav-btn" id="prevBtn">←</button>
-      <div id="navLabel" style="font-weight:700;min-width:140px;text-align:center"></div>
-      <button class="nav-btn" id="nextBtn">→</button>
-      <button class="nav-btn" id="themeToggleBtn" type="button" aria-label="Toggle dark mode">Dark mode</button>
-    </div>
-  </section>
-
-  <section class="summary">
-    <div class="panel stat"><h3 id="statModules">0</h3><p>Visible modules</p></div>
-    <div class="panel stat"><h3 id="statDays">0</h3><p>Teaching days shown</p></div>
-    <div class="panel stat"><h3 id="statFirst">–</h3><p>First delivery date</p></div>
-    <div class="panel stat"><h3 id="statLast">–</h3><p>Last delivery date</p></div>
-  </section>
-
-  <section class="layout" id="layout">
-    <main id="main"></main>
-    <button class="floating-toggle" id="showDetailBtn" type="button">Show module info</button>
-    <aside class="panel" id="detail">
-      <div class="detail-head">
-        <div>
-          <h2>Select a module</h2>
-          <p class="lead">Choose a module from the calendar or list to see delivery dates, study level, credits, and placeholder information for module leaders and extra notes.</p>
-        </div>
-        <div class="detail-controls">
-          <button class="panel-toggle" id="hideDetailBtn" type="button">Collapse</button>
-        </div>
+  <a class="skip-link" href="#main">Skip to timetable</a>
+  <header class="masthead">
+    <div class="masthead-inner">
+      <div class="university-brand"><img src="assets/harper-adams-logo.png" width="232" alt="Harper Adams University"></div>
+      <div class="site-identity">
+        <p class="masthead-eyebrow">Applied Ecology</p>
+        <h1>Postgraduate timetable</h1>
+        <p class="academic-year">Academic year 2026–27</p>
       </div>
-      <div class="placeholder">Future fields can include module leader, assessment pattern, room or campus, links, reading list, and handbook downloads.</div>
-    </aside>
-  </section>
-</div>
-
-<script>
-const MODULES = [{"row": 8, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2026-08-31", "harperWeek": "V18", "bankHoliday": null, "raw": "Broadleaf Trees - Summer Identification, Ecology and Surveying\n 4th to 6th September", "col": 7, "symbol": null, "title": "Broadleaf Trees - Summer Identification, Ecology and Surveying", "details": "4th to 6th September", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2026-09-04", "2026-09-05", "2026-09-06"], "startDate": "2026-09-04", "endDate": "2026-09-06", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 9, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2026-09-07", "harperWeek": "V19", "bankHoliday": null, "raw": "Terrestrial Mammals - Ecology, Conservation and Surveying\n 11th to 13th September", "col": 7, "symbol": null, "title": "Terrestrial Mammals - Ecology, Conservation and Surveying", "details": "11th to 13th September", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2026-09-11", "2026-09-12", "2026-09-13"], "startDate": "2026-09-11", "endDate": "2026-09-13", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 10, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2026-09-14", "harperWeek": "V20", "bankHoliday": null, "raw": "Freshwater Invertebrates - Ecology, Conservation and Identification\n 18th to 20th September", "col": 7, "symbol": null, "title": "Freshwater Invertebrates - Ecology, Conservation and Identification", "details": "18th to 20th September", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2026-09-18", "2026-09-19", "2026-09-20"], "startDate": "2026-09-18", "endDate": "2026-09-20", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 11, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2026-09-21", "harperWeek": "0", "bankHoliday": null, "raw": "● INDUCTION (All)\n(Monday. September starts only)", "col": 4, "symbol": "●", "title": "INDUCTION (All)", "details": "One-day induction (Monday. September starts only)", "deliveredBy": "Harper Adams University", "credits": null, "category": "msc", "session": "", "deliveryDates": ["2026-09-21"], "startDate": "2026-09-21", "endDate": "2026-09-21", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 11, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-09-21", "harperWeek": "0", "bankHoliday": null, "raw": "● INDUCTION (All)\n(Monday. September starts only)", "col": 5, "symbol": "●", "title": "INDUCTION (All)", "details": "One-day induction (Monday. September starts only)", "deliveredBy": "Harper Adams University", "credits": null, "category": "msc", "session": "", "deliveryDates": ["2026-09-21"], "startDate": "2026-09-21", "endDate": "2026-09-21", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 11, "course": "Biological Recording", "courseRaw": "PgC Biological Recording & Surveying  \n   PgD Biological Recording & Monitoring   \n MSc Biological Recording & Analysis", "weekStart": "2026-09-21", "harperWeek": "0", "bankHoliday": null, "raw": "● INDUCTION (All)\n(Monday. September starts only)", "col": 6, "symbol": "●", "title": "INDUCTION (All)", "details": "One-day induction (Monday. September starts only)", "deliveredBy": "Harper Adams University", "credits": null, "category": "msc", "session": "", "deliveryDates": ["2026-09-21"], "startDate": "2026-09-21", "endDate": "2026-09-21", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 12, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2026-09-21", "harperWeek": "", "bankHoliday": null, "raw": "Skills in Applied Ecology \n(Tuesday to Friday)", "col": 4, "symbol": null, "title": "Skills in Applied Ecology", "details": "(Tuesday to Friday)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25"], "startDate": "2026-09-22", "endDate": "2026-09-25", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 12, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-09-21", "harperWeek": "", "bankHoliday": null, "raw": "Skills in Applied Ecology \n(Tuesday to Friday)", "col": 5, "symbol": null, "title": "Skills in Applied Ecology", "details": "(Tuesday to Friday)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25"], "startDate": "2026-09-22", "endDate": "2026-09-25", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 12, "course": "Biological Recording", "courseRaw": "PgC Biological Recording & Surveying  \n   PgD Biological Recording & Monitoring   \n MSc Biological Recording & Analysis", "weekStart": "2026-09-21", "harperWeek": "", "bankHoliday": null, "raw": "● Biological Recording and Surveying \n(Tuesday to Friday)", "col": 6, "symbol": "●", "title": "Biological Recording and Surveying", "details": "(Tuesday to Friday)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2026-09-22", "2026-09-23", "2026-09-24", "2026-09-25"], "startDate": "2026-09-22", "endDate": "2026-09-25", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 13, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2026-09-28", "harperWeek": "1", "bankHoliday": null, "raw": "Fungi - Ecology and Identification\n2nd to 4th October", "col": 7, "symbol": null, "title": "Fungi - Ecology and Identification", "details": "2nd to 4th October", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2026-10-02", "2026-10-03", "2026-10-04"], "startDate": "2026-10-02", "endDate": "2026-10-04", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 14, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2026-10-05", "harperWeek": "2", "bankHoliday": null, "raw": "● Fundamentals of Entomology", "col": 4, "symbol": "●", "title": "Fundamentals of Entomology", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09"], "startDate": "2026-10-05", "endDate": "2026-10-09", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 14, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-10-05", "harperWeek": "2", "bankHoliday": null, "raw": "♦ Global Challenges for Sustainable Futures \n(Tuesday only)", "col": 5, "symbol": "♦", "title": "Global Challenges for Sustainable Futures", "details": "(Tuesday only)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2026-10-06"], "startDate": "2026-10-06", "endDate": "2026-10-06", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 14, "course": "Biological Recording", "courseRaw": "PgC Biological Recording & Surveying  \n   PgD Biological Recording & Monitoring   \n MSc Biological Recording & Analysis", "weekStart": "2026-10-05", "harperWeek": "2", "bankHoliday": null, "raw": "Fundamentals of Entomology", "col": 6, "symbol": null, "title": "Fundamentals of Entomology", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "module", "session": "", "deliveryDates": ["2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09"], "startDate": "2026-10-05", "endDate": "2026-10-09", "deliveryType": "In person", "categoryLabel": "Optional module"}, {"row": 15, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-10-05", "harperWeek": "", "bankHoliday": null, "raw": "● Pest Biology\n(Wednesday to Friday)", "col": 5, "symbol": "●", "title": "Pest Biology", "details": "(Wednesday to Friday)\nMonday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2026-10-05", "2026-10-06", "2026-10-07", "2026-10-08", "2026-10-09"], "startDate": "2026-10-05", "endDate": "2026-10-09", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 18, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-10-19", "harperWeek": "4", "bankHoliday": null, "raw": "♦ Global Challenges for Sustainable Futures \n(ONLINE ONLY - Wednesday 9am - 12 noon)", "col": 5, "symbol": "♦", "title": "Global Challenges for Sustainable Futures", "details": "(ONLINE ONLY - Wednesday 9am - 12 noon)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2026-10-19"], "startDate": "2026-10-19", "endDate": "2026-10-19", "deliveryType": "Online", "categoryLabel": "PgD + MSc"}, {"row": 19, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2026-10-26", "harperWeek": "5", "bankHoliday": null, "raw": "■ Experimental Design & Analysis\n(Monday & Tuesday )", "col": 4, "symbol": "■", "title": "Experimental Design & Analysis", "details": "Session 1 of 2: 2 teaching days in October (Monday and Tuesday)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "Session 1 of 2", "deliveryDates": ["2026-10-26", "2026-10-27"], "startDate": "2026-10-26", "endDate": "2026-10-27", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 19, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-10-26", "harperWeek": "5", "bankHoliday": null, "raw": "■ Experimental Design & Analysis\n(Monday & Tueday)", "col": 5, "symbol": "■", "title": "Experimental Design & Analysis", "details": "Session 1 of 2: 2 teaching days in October (Monday and Tuesday)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "Session 1 of 2", "deliveryDates": ["2026-10-26", "2026-10-27"], "startDate": "2026-10-26", "endDate": "2026-10-27", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 19, "course": "Biological Recording", "courseRaw": "PgC Biological Recording & Surveying  \n   PgD Biological Recording & Monitoring   \n MSc Biological Recording & Analysis", "weekStart": "2026-10-26", "harperWeek": "5", "bankHoliday": null, "raw": "■ Experimental Design & Analysis\n(Monday & Tuesday )", "col": 6, "symbol": "■", "title": "Experimental Design & Analysis", "details": "Session 1 of 2: 2 teaching days in October (Monday and Tuesday)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "pathway", "session": "Session 1 of 2", "deliveryDates": ["2026-10-26", "2026-10-27"], "startDate": "2026-10-26", "endDate": "2026-10-27", "deliveryType": "In person", "categoryLabel": "MSc only"}, {"row": 20, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-10-26", "harperWeek": "", "bankHoliday": null, "raw": "● Pest Biology\n(Wednesday & Thursday)", "col": 5, "symbol": "●", "title": "Pest Biology", "details": "(Wednesday & Thursday)\nMonday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2026-10-26", "2026-10-27", "2026-10-28", "2026-10-29", "2026-10-30"], "startDate": "2026-10-26", "endDate": "2026-10-30", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 22, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-11-09", "harperWeek": "7", "bankHoliday": null, "raw": "♦ Global Challenges for Sustainable Futures \n(ONLINE ONLY - Wednesday 9am - 12 noon)", "col": 5, "symbol": "♦", "title": "Global Challenges for Sustainable Futures", "details": "(ONLINE ONLY - Wednesday 9am - 12 noon)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2026-11-09"], "startDate": "2026-11-09", "endDate": "2026-11-09", "deliveryType": "Online", "categoryLabel": "PgD + MSc"}, {"row": 24, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2026-11-16", "harperWeek": "8", "bankHoliday": null, "raw": "♦  Insect Systematics & Diversity", "col": 4, "symbol": "♦", "title": "Insect Systematics & Diversity", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"], "startDate": "2026-11-16", "endDate": "2026-11-20", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 24, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-11-16", "harperWeek": "8", "bankHoliday": null, "raw": "♦ Pesticide Technology", "col": 5, "symbol": "♦", "title": "Pesticide Technology", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2026-11-16", "2026-11-17", "2026-11-18", "2026-11-19", "2026-11-20"], "startDate": "2026-11-16", "endDate": "2026-11-20", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 26, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2026-11-30", "harperWeek": "10", "bankHoliday": null, "raw": "♦ Global Challenges for Sustainable Futures \n(Thursday only)", "col": 5, "symbol": "♦", "title": "Global Challenges for Sustainable Futures", "details": "(Thursday only)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2026-12-03"], "startDate": "2026-12-03", "endDate": "2026-12-03", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 32, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2027-01-04", "harperWeek": "V4", "bankHoliday": null, "raw": "♦ Biological Control", "col": 4, "symbol": "♦", "title": "Biological Control", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"], "startDate": "2027-01-04", "endDate": "2027-01-08", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 32, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2027-01-04", "harperWeek": "V4", "bankHoliday": null, "raw": "♦  Biological Control", "col": 5, "symbol": "♦", "title": "Biological Control", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2027-01-04", "2027-01-05", "2027-01-06", "2027-01-07", "2027-01-08"], "startDate": "2027-01-04", "endDate": "2027-01-08", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 36, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2027-01-25", "harperWeek": "14", "bankHoliday": null, "raw": "♦ Human Insect Interactions", "col": 4, "symbol": "♦", "title": "Human Insect Interactions", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2027-01-25", "2027-01-26", "2027-01-27", "2027-01-28", "2027-01-29"], "startDate": "2027-01-25", "endDate": "2027-01-29", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 36, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2027-01-25", "harperWeek": "14", "bankHoliday": null, "raw": "♦ Global Challenges for Sustainable Futures \n(ONLINE ONLY - Wednesday 9am - 12 noon)", "col": 5, "symbol": "♦", "title": "Global Challenges for Sustainable Futures", "details": "(ONLINE ONLY - Wednesday 9am - 12 noon)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2027-01-25"], "startDate": "2027-01-25", "endDate": "2027-01-25", "deliveryType": "Online", "categoryLabel": "PgD + MSc"}, {"row": 36, "course": "Biological Recording", "courseRaw": "PgC Biological Recording & Surveying  \n   PgD Biological Recording & Monitoring   \n MSc Biological Recording & Analysis", "weekStart": "2027-01-25", "harperWeek": "14", "bankHoliday": null, "raw": "Human Insect Interactions", "col": 6, "symbol": null, "title": "Human Insect Interactions", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "module", "session": "", "deliveryDates": ["2027-01-25", "2027-01-26", "2027-01-27", "2027-01-28", "2027-01-29"], "startDate": "2027-01-25", "endDate": "2027-01-29", "deliveryType": "In person", "categoryLabel": "Optional module"}, {"row": 37, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-02-01", "harperWeek": "15", "bankHoliday": null, "raw": "Broadleaf and Conifer Trees: Winter identification and Ecology\n5th to 7th February", "col": 7, "symbol": null, "title": "Broadleaf and Conifer Trees: Winter identification and Ecology", "details": "5th to 7th February", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-02-05", "2027-02-06", "2027-02-07"], "startDate": "2027-02-05", "endDate": "2027-02-07", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 38, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-02-08", "harperWeek": "16", "bankHoliday": null, "raw": "Discovering Geographical Information Systems using  QGIS \nLaunched ONLINE ONLY - Friday 12th February", "col": 7, "symbol": null, "title": "Discovering Geographical Information Systems using  QGIS", "details": "Launched ONLINE ONLY - Friday 12th February", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-02-12"], "startDate": "2027-02-12", "endDate": "2027-02-12", "deliveryType": "Online", "categoryLabel": "Optional module"}, {"row": 40, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-02-15", "harperWeek": "17", "bankHoliday": null, "raw": "Discovering Geographical Information Systems using  QGIS \nONLINE WEBINAR - Friday 19th February - 5.30PM - 6.30PM ONLY", "col": 7, "symbol": null, "title": "Discovering Geographical Information Systems using  QGIS", "details": "ONLINE WEBINAR - Friday 19th February - 5.30PM - 6.30PM ONLY", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-02-19"], "startDate": "2027-02-19", "endDate": "2027-02-19", "deliveryType": "Online webinar", "categoryLabel": "Optional module"}, {"row": 41, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2027-02-22", "harperWeek": "18", "bankHoliday": null, "raw": "♦Insect Biology", "col": 4, "symbol": "♦", "title": "Insect Biology", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2027-02-22", "2027-02-23", "2027-02-24", "2027-02-25", "2027-02-26"], "startDate": "2027-02-22", "endDate": "2027-02-26", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 41, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2027-02-22", "harperWeek": "18", "bankHoliday": null, "raw": "♦ Crop Management - Principles (1st)", "col": 5, "symbol": "♦", "title": "Crop Management - Principles (1st)", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "msc", "session": "", "deliveryDates": ["2027-02-22", "2027-02-23", "2027-02-24", "2027-02-25", "2027-02-26"], "startDate": "2027-02-22", "endDate": "2027-02-26", "deliveryType": "In person", "categoryLabel": "PgC + PgD + MSc"}, {"row": 41, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-02-22", "harperWeek": "18", "bankHoliday": null, "raw": "Discovering Geographical Information Systems using  QGIS \nONLINE WEBINAR - Friday 26th February - 5.30PM - 6.30PM ONLY", "col": 7, "symbol": null, "title": "Discovering Geographical Information Systems using  QGIS", "details": "ONLINE WEBINAR - Friday 26th February - 5.30PM - 6.30PM ONLY", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-02-26"], "startDate": "2027-02-26", "endDate": "2027-02-26", "deliveryType": "Online webinar", "categoryLabel": "Optional module"}, {"row": 42, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-03-01", "harperWeek": "19", "bankHoliday": null, "raw": "Discovering Geographical Information Systems using  QGIS \nONLINE WEBINAR - Friday 5th March - 5.30PM - 6.30PM ONLY", "col": 7, "symbol": null, "title": "Discovering Geographical Information Systems using  QGIS", "details": "ONLINE WEBINAR - Friday 5th March - 5.30PM - 6.30PM ONLY", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-03-05"], "startDate": "2027-03-05", "endDate": "2027-03-05", "deliveryType": "Online webinar", "categoryLabel": "Optional module"}, {"row": 43, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2027-03-08", "harperWeek": "20", "bankHoliday": null, "raw": "■ Experimental Design & Analysis \n(Monday, Tuesday & Wednesday)", "col": 4, "symbol": "■", "title": "Experimental Design & Analysis", "details": "Session 2 of 2: 3.5 teaching days in March (Monday to Wednesday plus a half day)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "Session 2 of 2", "deliveryDates": ["2027-03-08", "2027-03-09", "2027-03-10", "2027-03-11"], "startDate": "2027-03-08", "endDate": "2027-03-11", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 43, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2027-03-08", "harperWeek": "20", "bankHoliday": null, "raw": "■ Experimental Design & Analysis \n(Monday, Tuesday & Wednesday)", "col": 5, "symbol": "■", "title": "Experimental Design & Analysis", "details": "Session 2 of 2: 3.5 teaching days in March (Monday to Wednesday plus a half day)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "Session 2 of 2", "deliveryDates": ["2027-03-08", "2027-03-09", "2027-03-10", "2027-03-11"], "startDate": "2027-03-08", "endDate": "2027-03-11", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 43, "course": "Biological Recording", "courseRaw": "PgC Biological Recording & Surveying  \n   PgD Biological Recording & Monitoring   \n MSc Biological Recording & Analysis", "weekStart": "2027-03-08", "harperWeek": "20", "bankHoliday": null, "raw": "■ Experimental Design & Analysis \n(Monday, Tuesday & Wednesday)", "col": 6, "symbol": "■", "title": "Experimental Design & Analysis", "details": "Session 2 of 2: 3.5 teaching days in March (Monday to Wednesday plus a half day)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "pathway", "session": "Session 2 of 2", "deliveryDates": ["2027-03-08", "2027-03-09", "2027-03-10", "2027-03-11"], "startDate": "2027-03-08", "endDate": "2027-03-11", "deliveryType": "In person", "categoryLabel": "MSc only"}, {"row": 43, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-03-08", "harperWeek": "20", "bankHoliday": null, "raw": "Discovering Geographical Information Systems using  QGIS \nONLINE WEBINAR - Friday 12th March - 5.30PM - 6.30PM ONLY", "col": 7, "symbol": null, "title": "Discovering Geographical Information Systems using  QGIS", "details": "ONLINE WEBINAR - Friday 12th March - 5.30PM - 6.30PM ONLY", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-03-12"], "startDate": "2027-03-12", "endDate": "2027-03-12", "deliveryType": "Online webinar", "categoryLabel": "Optional module"}, {"row": 46, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-03-22", "harperWeek": "V5", "bankHoliday": "●", "raw": "Discovering Geographical Information Systems using  QGIS \nONLINE CLOSED -  Friday 26th March", "col": 7, "symbol": null, "title": "Discovering Geographical Information Systems using  QGIS", "details": "ONLINE CLOSED -  Friday 26th March", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-03-26"], "startDate": "2027-03-26", "endDate": "2027-03-26", "deliveryType": "Online", "categoryLabel": "Optional module"}, {"row": 48, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-04-05", "harperWeek": "V7", "bankHoliday": null, "raw": "Lichens: Ecology and Identification\n9th to 11th April", "col": 7, "symbol": null, "title": "Lichens: Ecology and Identification", "details": "9th to 11th April", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-04-09", "2027-04-10", "2027-04-11"], "startDate": "2027-04-09", "endDate": "2027-04-11", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 49, "course": "Entomology", "courseRaw": "Entomology", "weekStart": "2027-04-12", "harperWeek": "V8", "bankHoliday": null, "raw": "♦ Insect Ecology & Conservation", "col": 4, "symbol": "♦", "title": "Insect Ecology & Conservation", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2027-04-12", "2027-04-13", "2027-04-14", "2027-04-15", "2027-04-16"], "startDate": "2027-04-12", "endDate": "2027-04-16", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 49, "course": "Integrated Pest Management", "courseRaw": "Integrated Pest  Management", "weekStart": "2027-04-12", "harperWeek": "V8", "bankHoliday": null, "raw": "♦Crop Management - Practices  (2nd)", "col": 5, "symbol": "♦", "title": "Crop Management - Practices  (2nd)", "details": "Monday to Friday (5 teaching days)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2027-04-12", "2027-04-13", "2027-04-14", "2027-04-15", "2027-04-16"], "startDate": "2027-04-12", "endDate": "2027-04-16", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 50, "course": "Biological Recording", "courseRaw": "PgC Biological Recording & Surveying  \n   PgD Biological Recording & Monitoring   \n MSc Biological Recording & Analysis", "weekStart": "2027-04-19", "harperWeek": "22", "bankHoliday": null, "raw": "GIS - Geographical Information Systems\n(Monday & Tuesday on campus)\n(Thursday & Friday 9-12 TEAMS support)", "col": 6, "symbol": null, "title": "GIS - Geographical Information Systems", "details": "(Monday & Tuesday on campus)\n(Thursday & Friday 9-12 TEAMS support)", "deliveredBy": "Harper Adams University", "credits": 15, "category": "module", "session": "", "deliveryDates": ["2027-04-19", "2027-04-20", "2027-04-22", "2027-04-23"], "startDate": "2027-04-19", "endDate": "2027-04-23", "deliveryType": "In person", "categoryLabel": "Optional module"}, {"row": 50, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-04-19", "harperWeek": "22", "bankHoliday": null, "raw": "Amphibians and Reptiles - Ecology, Conservation & Surveying\n 23rd to 25th April", "col": 7, "symbol": null, "title": "Amphibians and Reptiles - Ecology, Conservation & Surveying", "details": "23rd to 25th April", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-04-23", "2027-04-24", "2027-04-25"], "startDate": "2027-04-23", "endDate": "2027-04-25", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 52, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-05-03", "harperWeek": "24", "bankHoliday": "●", "raw": "● Botanical Skills\n7th to 9th May", "col": 7, "symbol": "●", "title": "Botanical Skills", "details": "7th to 9th May", "deliveredBy": "Field Study Council", "credits": 10, "category": "msc", "session": "", "deliveryDates": ["2027-05-07", "2027-05-08", "2027-05-09"], "startDate": "2027-05-07", "endDate": "2027-05-09", "deliveryType": "Residential - Preston Montford", "categoryLabel": "PgC + PgD + MSc"}, {"row": 53, "course": "Biological Recording", "courseRaw": "PgC Biological Recording & Surveying  \n   PgD Biological Recording & Monitoring   \n MSc Biological Recording & Analysis", "weekStart": "2027-05-10", "harperWeek": "25", "bankHoliday": null, "raw": "♦ Environmental Change and Ecological Monitoring", "col": 6, "symbol": "♦", "title": "Environmental Change and Ecological Monitoring", "details": "", "deliveredBy": "Harper Adams University", "credits": 15, "category": "advanced", "session": "", "deliveryDates": ["2027-05-10"], "startDate": "2027-05-10", "endDate": "2027-05-10", "deliveryType": "In person", "categoryLabel": "PgD + MSc"}, {"row": 54, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-05-17", "harperWeek": "26", "bankHoliday": null, "raw": "Ferns - Ecology & Identification \n21st to 23rd May\nat Rhyd-y-creuau", "col": 7, "symbol": null, "title": "Ferns - Ecology & Identification", "details": "21st to 23rd May\nat Rhyd-y-creuau", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-05-21", "2027-05-22", "2027-05-23"], "startDate": "2027-05-21", "endDate": "2027-05-23", "deliveryType": "Residential - Rhyd-y-creuau", "categoryLabel": "Optional module"}, {"row": 55, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-05-24", "harperWeek": "27", "bankHoliday": null, "raw": "Pollinators:Ecology, Identification and Surveying\n28th to 30th May", "col": 7, "symbol": null, "title": "Pollinators:Ecology, Identification and Surveying", "details": "28th to 30th May", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-05-28", "2027-05-29", "2027-05-30"], "startDate": "2027-05-28", "endDate": "2027-05-30", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 56, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-05-31", "harperWeek": "28", "bankHoliday": "●", "raw": "Bats  - Ecology, Conservation & Surveying\n4th to 6th June", "col": 7, "symbol": null, "title": "Bats  - Ecology, Conservation & Surveying", "details": "4th to 6th June", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-06-04", "2027-06-05", "2027-06-06"], "startDate": "2027-06-04", "endDate": "2027-06-06", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 57, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-06-07", "harperWeek": "29", "bankHoliday": null, "raw": "Grasses, Sedges and Rushes: Ecology and Identification\n11th to 13th June", "col": 7, "symbol": null, "title": "Grasses, Sedges and Rushes: Ecology and Identification", "details": "11th to 13th June", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-06-11", "2027-06-12", "2027-06-13"], "startDate": "2027-06-11", "endDate": "2027-06-13", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}, {"row": 59, "course": "Biological Recording", "courseRaw": "Biological  Recording                                                                                                                \nFIELD STUDY COUNCIL MODULES  - Friday, Saturday and Sunday \nat Preston Montford (unless shown as Rhyd-y-creuau)", "weekStart": "2027-06-21", "harperWeek": "31", "bankHoliday": null, "raw": "Habitat Surveying\n25th to 27th June", "col": 7, "symbol": null, "title": "Habitat Surveying", "details": "25th to 27th June", "deliveredBy": "Field Study Council", "credits": 10, "category": "module", "session": "", "deliveryDates": ["2027-06-25", "2027-06-26", "2027-06-27"], "startDate": "2027-06-25", "endDate": "2027-06-27", "deliveryType": "Residential - Preston Montford", "categoryLabel": "Optional module"}];
-const ACADEMIC_MONTHS = [
-  '2026-09','2026-10','2026-11','2026-12',
-  '2027-01','2027-02','2027-03','2027-04','2027-05','2027-06','2027-07','2027-08','2027-09'
-];
-const WEEK_STARTS = (() => {
-  const out = [];
-  let d = new Date('2026-09-07');
-  const end = new Date('2027-09-27');
-  while (d <= end) {
-    out.push(toISODate(d));
-    d.setDate(d.getDate() + 7);
-  }
-  return out;
-})();
-
-const state = { course:'', view:'year', monthIndex:0, weekIndex:0, search:'', selectedId:null, detailCollapsed:false };
-
-const courseSelect = document.getElementById('courseSelect');
-const searchInput = document.getElementById('searchInput');
-const main = document.getElementById('main');
-const layout = document.getElementById('layout');
-const detail = document.getElementById('detail');
-const showDetailBtn = document.getElementById('showDetailBtn');
-const navLabel = document.getElementById('navLabel');
-const prevBtn = document.getElementById('prevBtn');
-const nextBtn = document.getElementById('nextBtn');
-const themeToggleBtn = document.getElementById('themeToggleBtn');
-const rootEl = document.documentElement;
-
-function applyTheme(theme) {
-  rootEl.setAttribute('data-theme', theme);
-  if (themeToggleBtn) themeToggleBtn.textContent = theme === 'dark' ? 'Light mode' : 'Dark mode';
-}
-
-const savedTheme = localStorage.getItem('pgTimetableTheme') || 'light';
-applyTheme(savedTheme);
-if (themeToggleBtn) {
-  themeToggleBtn.addEventListener('click', () => {
-    const nextTheme = rootEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('pgTimetableTheme', nextTheme);
-    applyTheme(nextTheme);
-  });
-}
-
-function toISODate(d) {
-  const yr=d.getFullYear(); const mo=String(d.getMonth()+1).padStart(2,'0'); const da=String(d.getDate()).padStart(2,'0');
-  return `${yr}-${mo}-${da}`;
-}
-function fmtDate(iso, opts={ day:'numeric', month:'short', year:'numeric' }) {
-  const [y,m,d] = iso.split('-').map(Number);
-  return new Date(y,m-1,d).toLocaleDateString('en-GB', opts);
-}
-function monthLabel(isoMonth) {
-  const [y,m]=isoMonth.split('-').map(Number);
-  return new Date(y,m-1,1).toLocaleDateString('en-GB', { month:'long', year:'numeric' });
-}
-function unique(arr) { return [...new Set(arr)]; }
-function slug(s) { return s.toLowerCase().replace(/[^a-z0-9]+/g,'-'); }
-function moduleId(m) { return `${m.course}|${m.title}|${m.startDate}|${m.deliveredBy}`; }
-
-function visibleModules() {
-  return MODULES.filter(m => {
-    const q = state.search.trim().toLowerCase();
-    const hay = [m.title,m.details,m.deliveredBy,m.deliveryType,m.categoryLabel,m.credits == null ? 'no credits' : `${m.credits} credits`].join(' ').toLowerCase();
-    return m.course === state.course && (!q || hay.includes(q));
-  });
-}
-
-function bindDetailToggles() {
-  const hideBtn = document.getElementById('hideDetailBtn');
-  if (hideBtn) hideBtn.onclick = () => {
-    state.detailCollapsed = true;
-    syncDetailVisibility();
-  };
-}
-function syncDetailVisibility() {
-  layout.classList.toggle('detail-collapsed', state.detailCollapsed);
-  showDetailBtn.textContent = state.detailCollapsed ? 'Show module info' : 'Hide module info';
-}
-
-function updateSummary(items) {
-  const teachingDays = unique(items.flatMap(m => m.deliveryDates)).length;
-  document.getElementById('statModules').textContent = items.length;
-  document.getElementById('statDays').textContent = teachingDays;
-  const dates = items.flatMap(m => m.deliveryDates).sort();
-  document.getElementById('statFirst').textContent = dates.length ? fmtDate(dates[0]) : '–';
-  document.getElementById('statLast').textContent = dates.length ? fmtDate(dates[dates.length-1]) : '–';
-}
-
-function buildCourses() {
-  const courses = unique(MODULES.map(m => m.course));
-  courseSelect.innerHTML = courses.map(c => `<option>${c}</option>`).join('');
-  state.course = courses[0];
-}
-
-function renderDetail(m) {
-  if (!m) {
-    detail.innerHTML = `<div class="detail-head">
+      <button type="button" id="themeToggle" class="theme-toggle" aria-pressed="false">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M20.6 13.1A8.6 8.6 0 0 1 10.9 3.4 8.8 8.8 0 1 0 20.6 13.1Z"/></svg>
+        <span id="themeLabel">Dark mode</span>
+      </button>
+    </div>
+  </header>
+  <nav class="course-nav" aria-label="Choose your course">
+    <div class="course-tabs" id="courseTabs">
+      <button type="button" data-course="Entomology" aria-pressed="true">Entomology</button>
+      <button type="button" data-course="Integrated Pest Management" aria-pressed="false">Integrated Pest Management</button>
+      <button type="button" data-course="Biological Recording" aria-pressed="false">Biological Recording</button>
+    </div>
+  </nav>
+  <main id="main" tabindex="-1">
+    <section class="page-intro" aria-labelledby="courseTitle">
       <div>
-        <h2>Select a module</h2>
-        <p class="lead">Choose a module from the calendar or list to see delivery dates, study level, credits, and placeholder information for module leaders and extra notes.</p>
+        <p class="eyebrow">Your teaching year</p>
+        <h2 id="courseTitle">Entomology</h2>
+        <p id="courseSubtitle" class="intro-copy">Teaching dates, delivery information and module details in one place.</p>
       </div>
-      <div class="detail-controls">
-        <button class="panel-toggle" id="hideDetailBtn" type="button">Collapse</button>
+      <button type="button" id="printBtn" class="button print-button" aria-label="Print timetable">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 8V3h10v5M7 16H4a1 1 0 0 1-1-1v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a1 1 0 0 1-1 1h-3M7 13h10v8H7z"/><path d="M17 11h1"/></svg>
+        Print timetable
+      </button>
+    </section>
+    <p class="review-note" id="reviewNotice"><strong>Timetable preview.</strong> These dates are carried over from the existing website and are awaiting a check against the latest timetable.</p>
+    <section class="next-session" id="nextSession" aria-label="Next scheduled date"><p class="next-label">Next on your timetable</p><p>Loading scheduled dates…</p></section>
+    <details id="filterDisclosure" class="filter-disclosure" open>
+    <summary><span id="filterLabel">Search and filter timetable</span></summary>
+    <section class="filter-panel" aria-label="Filter the timetable">
+      <div class="search-field">
+        <label for="searchInput">Find a module</label>
+        <div class="search-wrap"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg><input id="searchInput" type="search" placeholder="Search modules, locations or notes" autocomplete="off"></div>
       </div>
-    </div>
-    <div class="placeholder">Future fields can include module leader, assessment pattern, room or campus, links, reading list, and handbook downloads.</div>`; 
-    bindDetailToggles();
-    return;
-  }
-  const detailTags = [
-    `<span class="tag ${providerClass(m)}">${m.deliveredBy}</span>`,
-    `<span class="tag">${m.categoryLabel}</span>`,
-    `<span class="tag">${m.deliveryType}</span>`,
-    `<span class="tag">${m.credits == null ? 'No credits' : `${m.credits} credits`}</span>`
-  ];
-  detail.innerHTML = `
-    <h2>${m.title}</h2>
-    <p class="lead">${m.course}</p>
-    <div class="tag-row">${detailTags.join('')}</div>
-    <div class="detail-block"><div class="detail-label">Delivery dates</div><div class="detail-value">${m.deliveryDates.map(d => fmtDate(d, {weekday:'short', day:'numeric', month:'short', year:'numeric'})).join('\n')}</div></div>
-    <div class="detail-block"><div class="detail-label">Study level</div><div class="detail-value">${m.categoryLabel}</div></div>
-    <div class="detail-block"><div class="detail-label">Delivered by</div><div class="detail-value">${m.deliveredBy}</div></div>
-    <div class="detail-block"><div class="detail-label">Delivery type</div><div class="detail-value">${m.deliveryType}</div></div>
-    <div class="detail-block"><div class="detail-label">Credits</div><div class="detail-value">${m.credits == null ? 'No credits' : m.credits}</div></div>
-    <div class="detail-block"><div class="detail-label">Module leader</div><div class="detail-value">${m.moduleLeader || ' '}</div></div>
-    <div class="detail-block"><div class="detail-label">Schedule notes</div><div class="detail-value">${m.details || 'No extra schedule notes in the source sheet.'}</div></div>
-    <div class="placeholder"><strong>Placeholder content for later:</strong><br>Add module overview, assessment pattern, reading list, module leader details, Teams links, campus or room, and downloadable handbooks here.</div>
-  `;
-}
-
-
-function providerClass(m) { return m.deliveredBy === 'Field Study Council' ? 'fsc' : 'hau'; }
-
-function eventButton(m) {
-  return `<button class="event ${m.category} ${providerClass(m)}" data-id="${moduleId(m)}" title="${m.title} · ${m.deliveredBy} · ${m.categoryLabel}">${m.title}</button>`;
-}
-
-function bindEvents(items) {
-  main.querySelectorAll('.event, .list-card').forEach(el => {
-    el.addEventListener('click', () => {
-      const id = el.dataset.id;
-      state.selectedId = id;
-      const match = items.find(m => moduleId(m) === id);
-      renderDetail(match);
-    });
-  });
-  const selected = items.find(m => moduleId(m) === state.selectedId) || items[0];
-  if (selected) {
-    state.selectedId = moduleId(selected);
-    renderDetail(selected);
-  } else {
-    renderDetail(null);
-  }
-}
-
-function modulesForDate(items, iso) {
-  return items.filter(m => m.deliveryDates.includes(iso)).sort((a,b) => a.title.localeCompare(b.title));
-}
-
-function renderYear(items) {
-  navLabel.textContent = 'Academic year';
-  prevBtn.classList.add('hidden'); nextBtn.classList.add('hidden');
-  const monthCards = ACADEMIC_MONTHS.map(month => renderMonthGrid(month, items, true)).join('');
-  main.innerHTML = `<div class="year-grid">${monthCards}</div>`;
-  bindEvents(items);
-}
-
-function renderMonthGrid(isoMonth, items, compact=false) {
-  const [year, month] = isoMonth.split('-').map(Number);
-  const first = new Date(year, month-1, 1);
-  const firstGrid = new Date(first);
-  firstGrid.setDate(first.getDate() - ((first.getDay()+6)%7));
-  const days = [];
-  for (let i=0;i<42;i++) {
-    const d = new Date(firstGrid); d.setDate(firstGrid.getDate()+i);
-    const iso = toISODate(d);
-    const inMonth = d.getMonth() === month-1;
-    const evs = modulesForDate(items, iso);
-    const limit = compact ? 2 : 5;
-    days.push(`<div class="day ${inMonth ? '' : 'outside'}">
-      <div class="daynum">${d.getDate()}</div>
-      ${evs.slice(0,limit).map(eventButton).join('')}
-      ${evs.length > limit ? `<div class="empty-note">+${evs.length-limit} more</div>` : ''}
-    </div>`);
-  }
-  return `<section class="${compact ? 'month-card' : 'calendar-card'}">
-    <div class="month-head"><h3>${monthLabel(isoMonth)}</h3></div>
-    <div class="weekday-row">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(d=>`<div class="weekday">${d}</div>`).join('')}</div>
-    <div class="days-grid">${days.join('')}</div>
-  </section>`;
-}
-
-function renderMonth(items) {
-  prevBtn.classList.remove('hidden'); nextBtn.classList.remove('hidden');
-  navLabel.textContent = monthLabel(ACADEMIC_MONTHS[state.monthIndex]);
-  main.innerHTML = renderMonthGrid(ACADEMIC_MONTHS[state.monthIndex], items, false);
-  bindEvents(items);
-}
-
-function renderWeek(items) {
-  prevBtn.classList.remove('hidden'); nextBtn.classList.remove('hidden');
-  const weekStart = WEEK_STARTS[state.weekIndex];
-  const start = new Date(weekStart);
-  const end = new Date(start); end.setDate(start.getDate()+6);
-  navLabel.textContent = `${fmtDate(weekStart, {day:'numeric', month:'short'})} – ${fmtDate(toISODate(end), {day:'numeric', month:'short', year:'numeric'})}`;
-  const cols = [];
-  for (let i=0;i<7;i++) {
-    const d = new Date(start); d.setDate(start.getDate()+i);
-    const iso = toISODate(d);
-    const evs = modulesForDate(items, iso);
-    cols.push(`<div class="week-col">
-      <h4>${d.toLocaleDateString('en-GB', { weekday:'short', day:'numeric', month:'short' })}</h4>
-      ${evs.length ? evs.map(eventButton).join('') : '<div class="empty-note">No teaching scheduled</div>'}
-    </div>`);
-  }
-  main.innerHTML = `<section class="calendar-card"><div class="week-grid">${cols.join('')}</div></section>`;
-  bindEvents(items);
-}
-
-function renderList(items) {
-  navLabel.textContent = 'Chronological list';
-  prevBtn.classList.add('hidden'); nextBtn.classList.add('hidden');
-  const ordered = [...items].sort((a,b) => a.startDate.localeCompare(b.startDate) || a.title.localeCompare(b.title));
-  if (!ordered.length) {
-    main.innerHTML = `<div class="calendar-card"><div class="empty-note">No modules match the current course and search.</div></div>`;
-    renderDetail(null);
-    return;
-  }
-  main.innerHTML = `<div class="list-wrap">${ordered.map(m => `
-    <article class="list-card ${providerClass(m)}" data-id="${moduleId(m)}">
-      <h3>${m.title}</h3>
-      <div class="meta">
-        ${fmtDate(m.startDate)}${m.endDate !== m.startDate ? ` to ${fmtDate(m.endDate)}` : ''}<br>
-        ${m.categoryLabel} · ${m.deliveredBy} · ${m.deliveryType} · ${m.credits == null ? 'No credits' : `${m.credits} credits`}
+      <div><label for="awardFilter">Qualification</label><select id="awardFilter" aria-describedby="awardNote"><option value="all">All qualifications</option><option value="msc">MSc</option><option value="pgd">PgD</option><option value="pgc">PgC</option></select></div>
+      <div><label for="providerFilter">Delivered by</label><select id="providerFilter"><option value="all">All providers</option><option value="hau">Harper Adams</option><option value="fsc">Field Studies Council</option></select></div>
+      <button type="button" class="text-button reset-filters" id="resetFilters">Clear filters</button>
+      <p id="awardNote" class="filter-note">Qualification labels follow the timetable. Optional modules remain visible when you select a qualification.</p>
+    </section>
+    </details>
+    <div class="results-bar"><p id="resultSummary" role="status" aria-live="polite" aria-atomic="true"></p><p class="details-hint">Select a module for its full dates and notes.</p></div>
+    <section class="schedule-section" aria-label="Timetable views">
+      <div class="view-toolbar">
+        <div class="view-controls" id="viewControls" role="group" aria-label="Timetable view"><button type="button" data-view="list" aria-pressed="true">List</button><button type="button" data-view="week" aria-pressed="false">Week</button><button type="button" data-view="month" aria-pressed="false">Month</button><button type="button" data-view="year" aria-pressed="false">Year</button></div>
+        <label id="listScopeWrap" class="inline-label" for="listScope">Show <select id="listScope"><option value="upcoming">Upcoming dates</option><option value="all">Full academic year</option></select></label>
       </div>
-      <div class="tag-row">
-        <span class="tag">${m.categoryLabel}</span>
-        <span class="tag ${providerClass(m)}">${m.deliveredBy}</span>
+      <div class="period-toolbar">
+        <h3 id="navLabel">Upcoming teaching</h3>
+        <div class="period-nav" id="periodNav"><button type="button" class="button icon-button" id="prevBtn" aria-label="Previous period"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m14 6-6 6 6 6"/></svg></button><button type="button" class="button" id="todayBtn">This week</button><button type="button" class="button icon-button" id="nextBtn" aria-label="Next period"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6"/></svg></button></div>
+        <label for="dateJump" class="inline-label date-jump" id="dateJumpWrap">Go to date <input id="dateJump" type="date" min="2026-08-31" max="2027-09-30"></label>
       </div>
-    </article>`).join('')}</div>`;
-  bindEvents(ordered);
-}
-
-function clampNav() {
-  if (state.view === 'month') {
-    prevBtn.disabled = state.monthIndex === 0;
-    nextBtn.disabled = state.monthIndex === ACADEMIC_MONTHS.length - 1;
-  } else if (state.view === 'week') {
-    prevBtn.disabled = state.weekIndex === 0;
-    nextBtn.disabled = state.weekIndex === WEEK_STARTS.length - 1;
-  } else {
-    prevBtn.disabled = true; nextBtn.disabled = true;
-  }
-}
-
-function render() {
-  const items = visibleModules();
-  updateSummary(items);
-  document.querySelectorAll('.view-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.view === state.view));
-  if (state.view === 'year') renderYear(items);
-  if (state.view === 'month') renderMonth(items);
-  if (state.view === 'week') renderWeek(items);
-  if (state.view === 'list') renderList(items);
-  clampNav();
-  syncDetailVisibility();
-}
-
-document.querySelectorAll('.view-btn').forEach(btn => btn.addEventListener('click', () => {
-  state.view = btn.dataset.view;
-  render();
-}));
-courseSelect.addEventListener('change', e => { state.course = e.target.value; state.selectedId = null; render(); });
-searchInput.addEventListener('input', e => { state.search = e.target.value; state.selectedId = null; render(); });
-showDetailBtn.addEventListener('click', () => {
-  state.detailCollapsed = !state.detailCollapsed;
-  syncDetailVisibility();
-});
-prevBtn.addEventListener('click', () => {
-  if (state.view === 'month' && state.monthIndex > 0) state.monthIndex--;
-  if (state.view === 'week' && state.weekIndex > 0) state.weekIndex--;
-  render();
-});
-nextBtn.addEventListener('click', () => {
-  if (state.view === 'month' && state.monthIndex < ACADEMIC_MONTHS.length - 1) state.monthIndex++;
-  if (state.view === 'week' && state.weekIndex < WEEK_STARTS.length - 1) state.weekIndex++;
-  render();
-});
-
-buildCourses();
-bindDetailToggles();
-syncDetailVisibility();
-render();
-</script>
+      <div id="timetable" aria-label="Scheduled modules"></div>
+    </section>
+    <details class="timetable-help"><summary>Reading your timetable</summary><div class="help-grid"><div><h3>Choose your view</h3><p>The list opens with upcoming dates. Choose the full academic year to see earlier blocks, or use the week, month and year views to plan ahead.</p></div><div><h3>Check the module details</h3><p>Open a module to see every listed date, its qualification label, delivery provider and any session notes. A listed date can be a webinar or a course opening or closing date.</p></div><div><h3>Plan your attendance</h3><p>The timetable shows scheduled dates. Check your module information for session times, rooms and any changes before attending.</p></div></div></details>
+  </main>
+  <footer class="site-footer"><div><span>Harper Adams University · Applied Ecology</span><span>Postgraduate timetable · 2026–27</span></div></footer>
+  <div class="sr-only" id="liveStatus" role="status" aria-live="polite" aria-atomic="true"></div>
+  <dialog id="moduleDialog" aria-labelledby="dialogTitle"><div class="dialog-heading"><p class="eyebrow">Module details</p><button type="button" id="closeDialog" class="button icon-button" aria-label="Close module details"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button></div><h2 id="dialogTitle"></h2><div id="dialogContent"></div></dialog>
+  <section id="printArea" aria-label="Printable timetable"></section>
+  <noscript><div class="no-script">Please enable JavaScript to use the course filters and timetable views.</div></noscript>
 </body>
 </html>
