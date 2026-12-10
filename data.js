@@ -11,7 +11,7 @@ const TIMETABLE_META = {
   },
   "sourceSha256": "20a819343a5cc68363df6d50c6ce03b4b0cc25aaf68f9eaa6acf6742a84f753b",
   "checkedOn": "2026-12-10",
-  "reviewStatus": "Master workbook reconciled; Plant Protection Products week awaiting confirmation",
+  "reviewStatus": "Master workbook reconciled with course-manager date corrections",
   "note": "54 dated entries or teaching blocks from 53 relevant workbook cells. GIS is split by delivery mode. Fifteen blocks identify a week only. Qualification symbols and legend colours are translated into text; optional status does not establish individual award eligibility. Online course opening/closing dates are milestones. Study and holiday weeks are separate context."
 };
 const MODULES = [
@@ -673,9 +673,8 @@ const MODULES = [
         "legendCells": "J2 / L2"
       },
       "dateBasis": "Teaching week only; individual days not supplied",
-      "dateAdjustment": "Awaiting confirmation: workbook K24 says week of 16 November; prior draft places this module in the week of 4 January. Prior draft date retained provisionally to avoid silently assigning the Biological Control week."
-    },
-    "reviewNote": "Provisional week: the Plant Protection Products date still needs confirmation before planning attendance."
+      "dateAdjustment": "Course manager approved publication with no change to the existing draft: retain the week of 4 January 2027. Confirmed 10 December 2026."
+    }
   },
   {
     "course": "Integrated Pest Management",

@@ -39,7 +39,7 @@ The course manager specified that Biological Control and Insect Systematics & Di
 | Biological Control — IPM | K32 / A32: 4 January 2027 | **16 November 2026**, aligned with the shared module |
 | Insect Systematics & Diversity — Entomology | J24 / A24: 16 November 2026 | **4 January 2027** |
 
-**Outstanding date query:** Plant Protection Products is in workbook K24, week commencing **16 November 2026**, but the preceding website draft places it in the week commencing **4 January 2027**. Its January position is retained provisionally with a visible date-confirmation note. The course manager has been asked whether this associated move formed part of the swap. This is not represented as a confirmed workbook date.
+**Plant Protection Products remains in the week commencing 4 January 2027.** On 10 December 2026, the course manager approved publication with no change to its existing draft date. This retained date overrides workbook K24's older week commencing 16 November position. The date-confirmation note has been removed; the exact teaching days remain unspecified, as for other week-only blocks.
 
 ### Other corrections from the preceding draft
 
@@ -89,7 +89,7 @@ Year cards open a month. Narrow screens show readable day entries rather than a 
 
 The calendar includes weekends and the week beginning 31 August 2026. Dates use explicit components, and the current date uses Europe/London. The complete timetable remains readable without JavaScript. Source notices, the interactive data and the static fallback must be updated together when the master changes.
 
-The site remains a review draft. Confirm the outstanding Plant Protection Products week and use the live university timetable for exact session times, rooms and later changes.
+Publication was approved on 10 December 2026. Use the live university timetable and module information for exact teaching days, session times, rooms and later changes.
 
 ## Assets and attribution
 
